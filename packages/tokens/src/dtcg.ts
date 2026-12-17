@@ -6,17 +6,10 @@ import {
   type TokenType,
 } from "./types.js";
 
-export type {
-  ColorValue,
-  DimensionValue,
-  FlatToken,
-  TokenTree,
-  TokenType,
-  TypographyValue,
-} from "./types.js";
+export type { FlatToken, TokenTree } from "./types.js";
 
 /** A token as written in the file, before type inheritance and alias resolution. */
-export interface RawToken {
+interface RawToken {
   path: string[];
   /** `$type` of the token or of its closest group; not checked against TOKEN_TYPES. */
   type: string | undefined;
@@ -62,7 +55,7 @@ export async function loadTokenFile(path: string | URL): Promise<TokenTree> {
 
 /** Walks groups depth-first in document order; children that are not objects are skipped
  *  (the validator reports them). */
-export function collectRawTokens(tree: TokenTree): RawToken[] {
+function collectRawTokens(tree: TokenTree): RawToken[] {
   const tokens: RawToken[] = [];
 
   function walk(

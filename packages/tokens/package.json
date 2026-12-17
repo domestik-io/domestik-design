@@ -18,7 +18,19 @@
   "sideEffects": [
     "*.css"
   ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    "./theme.css": "./dist/theme.css",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
   "engines": {
     "node": ">=26.15.1 <27"
+  },
+  "scripts": {
+    "generate": "tsx scripts/generate.ts",
+    "check:generated": "tsx scripts/generate.ts --check"
   }
 }

@@ -10,7 +10,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "stylelint": "stylelint \"**/*.css\" --allow-empty-input",
+    "stylelint": "stylelint \"**/*.css\"",
     "knip": "knip",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

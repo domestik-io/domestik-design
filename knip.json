@@ -7,15 +7,8 @@
         "@tailwindcss/cli",
         "eslint-plugin-better-tailwindcss",
         "svgo",
-        "tailwindcss",
-        "tsx"
+        "tailwindcss"
       ]
-    },
-    "packages/*": {
-      "entry": ["scripts/**/*.ts", "test/**/*.ts"]
-    },
-    "packages/tokens": {
-      "entry": ["src/**/*.ts", "test/**/*.ts"]
     }
   }
 }

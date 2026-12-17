@@ -13,7 +13,7 @@ export type TokenType = (typeof TOKEN_TYPES)[number];
 /** A parsed DTCG document, group or token: untyped until validated. */
 export type TokenTree = Readonly<Record<string, unknown>>;
 
-export interface ColorValue {
+interface ColorValue {
   colorSpace: "srgb";
   components: [number, number, number];
   hex: string;
@@ -25,7 +25,7 @@ export interface DimensionValue {
 }
 
 /** A typography value with every alias resolved and the family normalized to a stack. */
-export interface TypographyValue {
+interface TypographyValue {
   fontFamily: string[];
   fontSize: DimensionValue;
   fontWeight: number;

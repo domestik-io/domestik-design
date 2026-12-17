@@ -10,7 +10,7 @@ export interface TokenSources {
   typography: TokenTree;
 }
 
-export const DEFAULT_TOKENS_DIR = new URL("../tokens/", import.meta.url);
+const DEFAULT_TOKENS_DIR = new URL("../tokens/", import.meta.url);
 
 export async function loadTokenSources(
   dir: URL = DEFAULT_TOKENS_DIR,
