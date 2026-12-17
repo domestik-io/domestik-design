@@ -81,12 +81,16 @@ describe("theme.css", () => {
     expect(css).not.toMatch(/\d\.\d*0(rem|px)\b/);
   });
 
+  it("has no trailing whitespace", () => {
+    expect(css).not.toMatch(/[ \t]$/m);
+  });
+
   it("declares both font stacks", () => {
     expect(css).toContain(
-      "--font-sans: Inter, ui-sans-serif, system-ui, sans-serif;",
+      '--font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;',
     );
     expect(css).toContain(
-      '--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;',
+      '--font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "Menlo", monospace;',
     );
   });
 

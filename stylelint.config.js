@@ -23,13 +23,15 @@ export default {
     {
       // Token values are the one place hex colors may live.
       files: ["packages/tokens/**/*.css"],
-      // Generated output keeps the source hex verbatim, the Tailwind variable names
-      // (`--text-x--line-height`) and the font names as written.
+      rules: { "color-no-hex": null },
+    },
+    {
+      // Generated output keeps the source hex verbatim (`#ffffff`) and Tailwind's
+      // double-dash sub-properties (`--text-x--line-height`).
+      files: ["packages/tokens/dist/theme.css"],
       rules: {
-        "color-no-hex": null,
         "color-hex-length": null,
-        "custom-property-pattern": null,
-        "value-keyword-case": null,
+        "custom-property-pattern": "^[a-z][a-z0-9-]*(--[a-z0-9-]+)?(-\\*)?$",
       },
     },
   ],

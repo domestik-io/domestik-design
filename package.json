@@ -15,7 +15,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "build": "pnpm -r --if-present build",
-    "check:generated": "pnpm --filter @domestik-io/tokens --if-present run check:generated"
+    "check:generated": "pnpm --filter @domestik-io/tokens run check:generated"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",

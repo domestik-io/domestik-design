@@ -37,16 +37,30 @@ function px({ value, unit }: DimensionValue): string {
   return `${num(unit === "px" ? value : value * 16)}px`;
 }
 
-const FAMILY_IDENTIFIER = /^[A-Za-z][\w-]*$/;
+/** Generic keywords stay bare; every other family is quoted so no keyword-case rule applies. */
+const GENERIC_FAMILIES = new Set([
+  "serif",
+  "sans-serif",
+  "monospace",
+  "cursive",
+  "fantasy",
+  "system-ui",
+  "ui-serif",
+  "ui-sans-serif",
+  "ui-monospace",
+  "ui-rounded",
+]);
 
 function fontStack(families: readonly string[]): string {
   return families
-    .map((family) => (FAMILY_IDENTIFIER.test(family) ? family : `"${family}"`))
+    .map((family) => (GENERIC_FAMILIES.has(family) ? family : `"${family}"`))
     .join(", ");
 }
 
 function indent(lines: readonly string[], depth: number): string[] {
-  return lines.map((line) => `${"  ".repeat(depth)}${line}`);
+  return lines.map((line) =>
+    line === "" ? line : `${"  ".repeat(depth)}${line}`,
+  );
 }
 
 function block(selector: string, lines: readonly string[], depth: number) {

@@ -63,8 +63,8 @@
   --radius-card: 14px;
   --radius-full: 9999px;
   --default-ring-width: 2px;
-  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "Menlo", monospace;
   --text-display-lg: 2.25rem;
   --text-display-lg--line-height: 1.2222;
   --text-display-lg--letter-spacing: -0.75px;
@@ -126,7 +126,7 @@
 
   [data-theme="dark"] {
     color-scheme: dark;
-    
+
     --color-surface: #0f1424;
     --color-surface-container-low: #161b2b;
     --color-surface-container: #1e2436;
@@ -165,7 +165,7 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       color-scheme: dark;
-      
+
       --color-surface: #0f1424;
       --color-surface-container-low: #161b2b;
       --color-surface-container: #1e2436;
