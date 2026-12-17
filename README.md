@@ -25,6 +25,8 @@ Import Tailwind, the tokens and the fonts in your CSS entry file. Keep this orde
 @import "@domestik-io/assets/fonts.css";
 ```
 
+Fonts: with the Tailwind CLI, copy `@domestik-io/assets/fonts/*` next to the output CSS, because the CLI does not rewrite `url()` (see `examples/tailwind`). Vite and Astro (`@tailwindcss/vite`) rewrite and bundle them automatically.
+
 Only the Figma tokens make utilities. Default scales such as `p-4`, `text-sm` and `bg-red-500` are removed.
 
 ```html
@@ -46,7 +48,7 @@ Only the Figma tokens make utilities. Default scales such as `p-4`, `text-sm` an
 
 ### Dark mode
 
-Set `data-theme="dark"` or `data-theme="light"` on `<html>`. With no attribute, the theme follows `prefers-color-scheme`. Do not use the `dark:` variant: the token values switch, your classes stay the same.
+Set `data-theme="dark"` or `data-theme="light"` on `<html>`. With no attribute, the theme follows `prefers-color-scheme`. The attribute only works on `<html>`: a nested `data-theme="light"` inside a dark subtree has no effect. The dark overrides are unlayered on purpose, so they win whatever layer order you declare: do not override `--color-*` from a layer. Do not use the `dark:` variant: the token values switch, your classes stay the same.
 
 ### Token names in TypeScript
 
@@ -95,4 +97,4 @@ Releases use release-please: one release PR per package, then publish to npm fro
 
 - Code: Apache-2.0, see [LICENSE](LICENSE).
 - Brand (logos, favicons, name): all rights reserved, see [LICENSE-BRAND](LICENSE-BRAND).
-- Fonts (Inter, JetBrains Mono): SIL Open Font License 1.1. The files are in `@domestik-io/assets/dist/fonts`, with their license texts.
+- Fonts (Inter, JetBrains Mono): SIL Open Font License 1.1. The files are in `@domestik-io/assets/fonts/*`, with their license texts.

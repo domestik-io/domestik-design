@@ -37,7 +37,7 @@ Each rule is checked by a tool. A rule with no check is a review rule.
 | No dead code, no unused dependency                                      | `knip`                                                                                                                   | `knip.json`                               |
 | Conventional Commits                                                    | `commitlint` on the PR title (squash merge uses it as the commit message)                                                | `commitlint.config.js`                    |
 | Accessibility: WCAG AA contrast                                         | Contrast test in `@domestik-io/tokens`: text pairs reach 4.5:1 and `outline` on `surface` reaches 3:1, in light and dark | the tokens package tests                  |
-| Yellow is never text on a light background                              | Same contrast test, on the brand pairs: yellow on light fails AA, navy on yellow passes                                  | the tokens package tests                  |
+| Yellow is never text on a light background                              | Review rule, not enforced by CI. The contrast test only documents why: yellow on light fails AA, navy on yellow passes   | review, the tokens package tests          |
 
 The Tailwind class rules apply to the file types listed in the `files` glob of the Tailwind ESLint block. In the design repo that is HTML only. Each app sets its own globs (see the copy section).
 
@@ -74,7 +74,9 @@ The default Tailwind scales are reset. Only the tokens make utilities. `p-4`, `t
 
 ### Dark mode
 
-Set `data-theme="dark"` or `data-theme="light"` on `<html>`. With no attribute, the theme follows `prefers-color-scheme`.
+Set `data-theme="dark"` or `data-theme="light"` on `<html>`. With no attribute, the theme follows `prefers-color-scheme`. The attribute only works on `<html>`: a nested `data-theme="light"` inside a dark subtree has no effect.
+
+The dark overrides are unlayered on purpose, so they win whatever layer order the app declares. Do not override `--color-*` from a layer.
 
 The tokens switch their values. Components do not change. Never write `dark:`: the lint forbids it.
 
@@ -83,7 +85,7 @@ The tokens switch their values. Components do not change. Never write `dark:`: t
 Figma has no token for these, so the code has none either:
 
 - shadows (`shadow-*`)
-- numeric spacing (`p-4`)
+- numeric spacing (`p-4`, and also `p-0`, `m-0`, `inset-0`: no number works). `p-px`, `w-full` and fractions (`w-1/2`) remain
 - default text sizes (`text-sm`)
 - icon sizes
 - brand display headings (Inter Extra Bold, 800, line height 105%): the brand guidelines describe them, but Figma has no text style yet
@@ -96,7 +98,7 @@ The rule: never add a token in code. Create the token in Figma first, then sync 
 
 `@domestik-io/assets` ships the logos, favicons and fonts.
 
-- Fonts: `@import "@domestik-io/assets/fonts.css";`. Inter and JetBrains Mono, self-hosted, variable weight.
+- Fonts: `@import "@domestik-io/assets/fonts.css";`. Inter and JetBrains Mono, self-hosted, variable weight. With the Tailwind CLI, copy `@domestik-io/assets/fonts/*` next to the output CSS: the CLI does not rewrite `url()`. Vite and Astro (`@tailwindcss/vite`) rewrite and bundle the fonts automatically.
 - Logos: `@domestik-io/assets/logo/*`. Favicons: `@domestik-io/assets/favicon/*`.
 - Never redraw, trace or re-export a logo. Use the files from the package.
 
