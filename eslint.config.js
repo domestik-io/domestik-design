@@ -41,6 +41,23 @@ const tailwindRules = {
   ],
 };
 
+// Named exports only: they rename safely and tree-shake. Tools that load a config file by its
+// default export are exempted below.
+const noDefaultExport = {
+  "no-restricted-exports": [
+    "error",
+    {
+      restrictDefaultExports: {
+        direct: true,
+        named: true,
+        defaultFrom: true,
+        namedFrom: true,
+        namespaceFrom: true,
+      },
+    },
+  ],
+};
+
 export default tseslint.config(
   {
     ignores: [
@@ -82,6 +99,15 @@ export default tseslint.config(
       },
     },
     rules: tailwindRules,
+  },
+  {
+    files: ["**/*.{js,ts}"],
+    rules: noDefaultExport,
+  },
+  {
+    // Tools require a default export from their config files.
+    files: ["**/*.config.{js,ts}"],
+    rules: { "no-restricted-exports": "off" },
   },
   {
     files: ["packages/tokens/**"],

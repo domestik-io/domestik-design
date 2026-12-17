@@ -4,7 +4,6 @@ const tailwindAtRules = [
   "utility",
   "source",
   "plugin",
-  "config",
   "reference",
   "import",
   "tailwind",
@@ -14,7 +13,7 @@ export default {
   extends: ["stylelint-config-standard"],
   rules: {
     "declaration-no-important": true,
-    "at-rule-disallowed-list": ["apply"],
+    "at-rule-disallowed-list": ["apply", "config"],
     "color-no-hex": true,
     "at-rule-no-unknown": [true, { ignoreAtRules: tailwindAtRules }],
     "at-rule-no-deprecated": [true, { ignoreAtRules: tailwindAtRules }],

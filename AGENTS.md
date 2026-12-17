@@ -14,30 +14,32 @@ This file is written to be copied as-is into other Domestik repos (docs-site, co
 
 Each rule is checked by a tool. A rule with no check is a review rule.
 
-| Rule                                                                    | How CI enforces it                                                                              | Where                                     |
-| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| Tailwind v4, CSS-first: the theme lives in CSS (`@theme`), no JS config | Tokens come from `@domestik-io/tokens/theme.css`; the class lint and the build resolve it       | `theme.css`                               |
-| No arbitrary values (`p-[13px]`, `bg-[#fff]`)                           | ESLint `better-tailwindcss/no-restricted-classes`                                               | `eslint.config.js`                        |
-| No hex color outside the token source                                   | ESLint `no-restricted-syntax` (TS and JS), Stylelint `color-no-hex` (CSS)                       | `eslint.config.js`, `stylelint.config.js` |
-| No `@apply`                                                             | Stylelint `at-rule-disallowed-list`                                                             | `stylelint.config.js`                     |
-| No `!important`, no `!` modifier                                        | Stylelint `declaration-no-important`, ESLint `no-restricted-classes`                            | `stylelint.config.js`, `eslint.config.js` |
-| No `dark:` variant: the tokens switch with the theme                    | ESLint `no-restricted-classes`                                                                  | `eslint.config.js`                        |
-| Only Figma tokens make utilities (no `p-4`, `text-sm`, `bg-red-500`)    | Theme resets plus ESLint `no-unknown-classes`                                                   | `theme.css`, `eslint.config.js`           |
-| Classes are sorted                                                      | Prettier with `prettier-plugin-tailwindcss`                                                     | `.prettierrc.json`                        |
-| No duplicate or conflicting classes, no deprecated classes              | ESLint `no-duplicate-classes`, `no-conflicting-classes`, `no-deprecated-classes`                | `eslint.config.js`                        |
-| Canonical class form                                                    | ESLint `enforce-canonical-classes`                                                              | `eslint.config.js`                        |
-| One definition per token                                                | Generated outputs: `dist/` is rebuilt from the JSON and CI fails on any diff                    | `pnpm check:generated`                    |
-| Repeated class lists become components                                  | Review rule. Three or more copies of the same list: extract a component                         | review                                    |
-| TypeScript strict, ESM only                                             | `tsc --noEmit` with `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`          | `tsconfig.base.json`                      |
-| Named exports only, no default exports                                  | Review rule. Config files that a tool requires to export default are the exception              | review                                    |
-| Node LTS pinned, pnpm pinned                                            | `.nvmrc`, `engines.node`, `packageManager`                                                      | `.nvmrc`, `package.json`                  |
-| ESLint flat config, typescript-eslint strict                            | `strictTypeChecked` and `stylisticTypeChecked`                                                  | `eslint.config.js`                        |
-| Prettier formatting                                                     | `prettier --check .`                                                                            | `.prettierrc.json`                        |
-| Stylelint on all CSS                                                    | `stylelint-config-standard` plus the rules above                                                | `stylelint.config.js`                     |
-| No dead code, no unused dependency                                      | `knip`                                                                                          | `knip.json`                               |
-| Conventional Commits                                                    | `commitlint` on the PR title (squash merge uses it as the commit message)                       | `commitlint.config.js`                    |
-| Accessibility: WCAG AA contrast                                         | Contrast test: text pairs reach 4.5:1 and `outline` on `surface` reaches 3:1, in light and dark | `packages/tokens/test/contrast.test.ts`   |
-| Yellow is never text on a light background                              | Contrast test on the brand pairs: yellow on light fails AA, navy on yellow passes               | `packages/tokens/test/contrast.test.ts`   |
+| Rule                                                                    | How CI enforces it                                                                                                       | Where                                     |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
+| Tailwind v4, CSS-first: the theme lives in CSS (`@theme`), no JS config | Stylelint disallows `@config`, the only way Tailwind v4 loads a JS config                                                | `stylelint.config.js`                     |
+| No arbitrary values (`p-[13px]`, `bg-[#fff]`)                           | ESLint `better-tailwindcss/no-restricted-classes`                                                                        | `eslint.config.js`                        |
+| No hex color outside the token source                                   | ESLint `no-restricted-syntax` (TS and JS), Stylelint `color-no-hex` (CSS)                                                | `eslint.config.js`, `stylelint.config.js` |
+| No `@apply`                                                             | Stylelint `at-rule-disallowed-list`                                                                                      | `stylelint.config.js`                     |
+| No `!important`, no `!` modifier                                        | Stylelint `declaration-no-important`, ESLint `no-restricted-classes`                                                     | `stylelint.config.js`, `eslint.config.js` |
+| No `dark:` variant: the tokens switch with the theme                    | ESLint `no-restricted-classes`                                                                                           | `eslint.config.js`                        |
+| Only Figma tokens make utilities (no `p-4`, `text-sm`, `bg-red-500`)    | Theme resets plus ESLint `no-unknown-classes`                                                                            | `theme.css`, `eslint.config.js`           |
+| Classes are sorted                                                      | Prettier with `prettier-plugin-tailwindcss`                                                                              | `.prettierrc.json`                        |
+| No duplicate or conflicting classes, no deprecated classes              | ESLint `no-duplicate-classes`, `no-conflicting-classes`, `no-deprecated-classes`                                         | `eslint.config.js`                        |
+| Canonical class form                                                    | ESLint `enforce-canonical-classes`                                                                                       | `eslint.config.js`                        |
+| One definition per token                                                | Generated outputs: the tokens `dist/` is rebuilt from the JSON and CI fails on any diff                                  | `check:generated` script                  |
+| Repeated class lists become components                                  | Review rule. Three or more copies of the same list: extract a component                                                  | review                                    |
+| TypeScript strict, ESM only                                             | `tsc --noEmit` with `strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`                                   | `tsconfig.base.json`                      |
+| Named exports only, no default exports                                  | ESLint `no-restricted-exports`. Tool config files (`*.config.js`, `*.config.ts`) are exempt                              | `eslint.config.js`                        |
+| Node LTS pinned, pnpm pinned                                            | `.nvmrc`, `engines.node`, `packageManager`                                                                               | `.nvmrc`, `package.json`                  |
+| ESLint flat config, typescript-eslint strict                            | `strictTypeChecked` and `stylisticTypeChecked`                                                                           | `eslint.config.js`                        |
+| Prettier formatting                                                     | `prettier --check .`                                                                                                     | `.prettierrc.json`                        |
+| Stylelint on all CSS                                                    | `stylelint-config-standard` plus the rules above                                                                         | `stylelint.config.js`                     |
+| No dead code, no unused dependency                                      | `knip`                                                                                                                   | `knip.json`                               |
+| Conventional Commits                                                    | `commitlint` on the PR title (squash merge uses it as the commit message)                                                | `commitlint.config.js`                    |
+| Accessibility: WCAG AA contrast                                         | Contrast test in `@domestik-io/tokens`: text pairs reach 4.5:1 and `outline` on `surface` reaches 3:1, in light and dark | the tokens package tests                  |
+| Yellow is never text on a light background                              | Same contrast test, on the brand pairs: yellow on light fails AA, navy on yellow passes                                  | the tokens package tests                  |
+
+The Tailwind class rules apply to the file types listed in the `files` glob of the Tailwind ESLint block. In the design repo that is HTML only. Each app sets its own globs (see the copy section).
 
 Readability rules, checked in review:
 
@@ -51,49 +53,24 @@ Readability rules, checked in review:
 
 Tokens come from the Figma file. The package `@domestik-io/tokens` turns them into a Tailwind v4 theme.
 
-The default Tailwind scales are reset. Only the tokens below make utilities. `p-4`, `text-sm`, `bg-red-500` and `shadow-md` do not exist. The lint reports them as unknown classes.
+Sources of truth. Do not copy values or name lists into docs or code:
 
-### Color
+- `@domestik-io/tokens/theme.css` holds the values.
+- `@domestik-io/tokens` exports the names: `colorTokens`, `spacingTokens`, `containerTokens`, `radiusTokens`, `textStyleTokens`, `fontFamilyTokens`, and the types `ColorToken`, `SpacingToken`, `ContainerToken`, `RadiusToken`, `TextStyleToken`, `FontFamilyToken`.
 
-33 color tokens. Use them with any color utility: `bg-`, `text-`, `border-`, `ring-`, `outline-`, `fill-`, `stroke-`, `divide-`.
+The default Tailwind scales are reset. Only the tokens make utilities. `p-4`, `text-sm`, `bg-red-500` and `shadow-md` do not exist. The lint reports them as unknown classes.
 
-- Surfaces: `surface`, `surface-container-low`, `surface-container`, `surface-container-high`
-- Content: `on-surface`, `on-surface-variant`
-- Outline: `outline`, `outline-variant`
-- Primary: `primary`, `on-primary`, `primary-container`, `on-primary-container`
-- Secondary: `secondary`, `on-secondary`
-- Success: `success`, `on-success`, `success-container`, `on-success-container`
-- Warning: `warning`, `on-warning`, `warning-container`, `on-warning-container`
-- Error: `error`, `on-error`, `error-container`, `on-error-container`
-- Brand: `brand-navy`, `brand-yellow`, `on-brand-yellow`
-- Sidebar: `sidebar-surface`, `sidebar-on-surface`, `sidebar-muted`, `sidebar-border`
+### Naming and usage
 
-Pair a background with its `on-` token for text. Example: `bg-primary text-on-primary`.
-
-`outline-variant` is a decorative divider. Its contrast on `surface` is 1.2:1. Never use it as the only boundary of an input. Use `outline` for that.
-
-### Spacing and sizes
-
-Spacing tokens work with `p-`, `m-`, `gap-`, `space-`, `size-`, `w-`, `h-`, `min-h-`, `min-w-` and the other spacing utilities.
-
-- `xs` (4px), `sm` (8px), `md` (12px), `lg` (16px), `xl` (24px), `2xl` (32px), `3xl` (48px)
-- `target-min` (44px) and `target-compact` (36px): minimum sizes of a touch target. Use `min-h-target-min` on buttons and inputs.
-- Container sizes: `w-sidebar-width` (256px), `max-w-content-max` (1184px).
-
-Numeric spacing (`p-4`, `gap-6`) does not exist.
-
-### Radius and focus ring
-
-- `rounded-sm` (8px), `rounded-md` (10px), `rounded-card` (14px), `rounded-full`.
-- `ring` is 2px wide. Use `focus-visible:ring` on every interactive element and pick the color with `ring-<color>`.
-
-### Typography
-
-- Families: `font-sans` (Inter) and `font-mono` (JetBrains Mono).
-- Text styles: `text-display-lg`, `text-display-lg-mobile`, `text-headline-lg`, `text-headline-md`, `text-title-md`, `text-body-md`, `text-body-sm`, `text-label-lg`, `text-label-md`, `text-label-sm`, `text-mono-lg`, `text-mono-md`, `text-mono-sm`.
-- Each text style sets size, line height, letter spacing and weight together. Do not add `leading-*`, `tracking-*` or a size next to it.
+- Colors: `--color-<name>` gives `bg-<name>`, `text-<name>`, `border-<name>`, `ring-<name>` and the other color utilities. Each role has an `on-` partner for the content on it. Pair them: `bg-primary text-on-primary`.
+- Spacing tokens work with `p-`, `m-`, `gap-`, `size-`, `w-`, `h-`, `min-h-` and the other spacing utilities. The `target-*` spacing tokens are minimum sizes of touch targets: use `min-h-target-min` on buttons and inputs.
+- Container tokens give `w-sidebar-width` and `max-w-content-max`.
+- Radius tokens give `rounded-<name>`.
+- The focus ring: use `focus-visible:ring` on every interactive element, and pick the color with `ring-<color>`.
+- Text styles give `text-<style>`. Each one sets size, line height, letter spacing and weight together. Do not add `leading-*`, `tracking-*` or another size next to it.
 - `text-mono-*` sets the size only. Always add `font-mono` next to it: `font-mono text-mono-md`.
-- Font weights (`font-bold`) and the other Tailwind defaults for breakpoints, easing, animation, blur and aspect ratio still work.
+- `font-sans` (Inter) and `font-mono` (JetBrains Mono) are the families. Font weights (`font-bold`) and the Tailwind defaults for breakpoints, easing, animation, blur and aspect ratio still work.
+- `outline-variant` is a decorative divider with a low contrast. Never use it as the only boundary of a control. Use `outline` for that.
 
 ### Dark mode
 
@@ -133,7 +110,9 @@ Logo rules, from the Figma brand guidelines:
 
 Color rules from the brand guidelines:
 
-- Yellow is rare: one yellow element per screen.
+- Yellow is rare: one yellow element per screen or page.
+- Proportions: 60% light (white and surface), 30% navy, 10% yellow.
+- Never type a color code by hand: every value is a variable of the Figma color collection.
 - Yellow is never text on a light background.
 - On yellow, text is navy (`text-on-brand-yellow`).
 - On navy, text is off-white and yellow is for the one highlighted word or figure.
@@ -145,21 +124,23 @@ Typography rules from the brand guidelines:
 
 ## Copying these standards into another repo
 
-Copy these files from the design repo, then change only what is listed.
+Copy these files from the design repo, then change what is listed.
 
-| File                   | What to change                                                                 |
-| ---------------------- | ------------------------------------------------------------------------------ |
-| `AGENTS.md`            | Add repo-specific notes in the last section only                               |
-| `eslint.config.js`     | The Tailwind block: `files`, `cwd`, `entryPoint` and the parser (see below)    |
-| `stylelint.config.js`  | The `files` of the overrides. Drop the overrides for `packages/tokens`         |
-| `.prettierrc.json`     | `tailwindStylesheet`: the path of the app CSS                                  |
-| `.prettierignore`      | The paths of generated files                                                   |
-| `knip.json`            | The workspaces of the repo                                                     |
-| `commitlint.config.js` | Nothing                                                                        |
-| `tsconfig.base.json`   | Nothing                                                                        |
-| `.nvmrc`               | Nothing. Keep the same Node version                                            |
-| `package.json`         | Copy `packageManager`, `engines`, the scripts and the devDependencies you need |
-| `.github/workflows`    | Copy `ci.yml`. Keep the actions pinned by digest                               |
+| File                   | What to change or drop                                                                                                                                                                                      |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AGENTS.md`            | Add repo-specific notes in the last section only                                                                                                                                                            |
+| `eslint.config.js`     | Drop the fixture entry in `ignores` and the `packages/tokens/**` hex override. Set `tsconfigRootDir`. Adapt the Tailwind block: `files`, `cwd`, `entryPoint`, parser (see below)                            |
+| `stylelint.config.js`  | Drop the override for `examples/tailwind/src/input.css`, the two `packages/tokens` overrides and the `ignoreFiles` entry `!packages/tokens/dist/**`. They only belong in the design repo. Keep `**/dist/**` |
+| `.prettierrc.json`     | `tailwindStylesheet`: the path of the app CSS                                                                                                                                                               |
+| `.prettierignore`      | The paths of generated files                                                                                                                                                                                |
+| `knip.json`            | The workspaces of the repo                                                                                                                                                                                  |
+| `commitlint.config.js` | Nothing                                                                                                                                                                                                     |
+| `tsconfig.base.json`   | Nothing                                                                                                                                                                                                     |
+| `.nvmrc`               | Nothing. Keep the same Node version                                                                                                                                                                         |
+| `package.json`         | Copy `packageManager`, `engines` and the scripts                                                                                                                                                            |
+| `.github/workflows`    | Copy `ci.yml`. Keep the actions pinned by digest. Drop the steps of tools you do not use                                                                                                                    |
+
+Install these devDependencies (pin the same versions as the design repo): `eslint`, `typescript-eslint`, `typescript`, `eslint-plugin-better-tailwindcss`, `prettier`, `prettier-plugin-tailwindcss`, `stylelint`, `stylelint-config-standard`, `knip`, `@commitlint/cli`, `@commitlint/config-conventional`, `vitest`, `tsx`, `@types/node`, and the parser of your file type (see below).
 
 Install `@domestik-io/tokens` and `@domestik-io/assets` in the app. Import them in the app CSS:
 
@@ -180,10 +161,10 @@ Install `@domestik-io/tokens` and `@domestik-io/assets` in the app. Import them 
 
 In docs-site or the console, copy the whole block and change four things:
 
-1. `files`: the HTML, JSX or Astro files of that app.
+1. `files`: the markup files of that app, for example `**/*.astro` or `**/*.{jsx,tsx}`. The class rules only check the files this glob matches.
 2. `cwd`: the app directory.
 3. `entryPoint`: the app CSS.
-4. The parser: for Astro or JSX, use the matching parser (`astro-eslint-parser`, or the TypeScript parser with JSX enabled) in place of `@html-eslint/parser`.
+4. The parser, in place of `@html-eslint/parser`: `astro-eslint-parser` for Astro, or the TypeScript parser (`typescript-eslint`) for JSX and TSX.
 
 Keep the rules as they are. Do not turn one off to make a file pass.
 

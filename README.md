@@ -54,7 +54,7 @@ Set `data-theme="dark"` or `data-theme="light"` on `<html>`. With no attribute, 
 import type { ColorToken, TextStyleToken } from "@domestik-io/tokens";
 ```
 
-The package also exports the lists (`colorTokens`, `spacingTokens`, `containerTokens`, `radiusTokens`, `textStyleTokens`, `fontFamilyTokens`).
+The package also exports the name lists (`colorTokens`, `spacingTokens`, `containerTokens`, `radiusTokens`, `textStyleTokens`, `fontFamilyTokens`). `theme.css` holds the values. The usage rules are in [AGENTS.md](AGENTS.md).
 
 ### Logos and favicons
 

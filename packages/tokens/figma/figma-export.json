@@ -315,6 +315,12 @@
       "body": "Inter Regular and Medium, line-height 150%, max 70 characters per line.",
       "mono": "JetBrains Mono Regular: code, commands, resource names, URLs, identifiers. Never for headings."
     },
+    "colorUsage": [
+      "Le jaune reste rare : un seul élément jaune par écran ou par page.",
+      "Proportions : 60 % clair (blanc et surface), 30 % marine, 10 % jaune.",
+      "Sur fond jaune, le texte est toujours marine. Sur fond marine, le texte est blanc cassé (#F1F0F7) et le jaune sert au mot ou au chiffre mis en valeur.",
+      "Toutes les valeurs sont des variables de la collection « Couleurs » : ne jamais saisir un code à la main."
+    ],
     "logo": {
       "clearSpace": "Half the monogram height on all sides.",
       "minSize": "Full logo: 120 px wide on screen, 30 mm print. Monogram alone: 16 px (favicon), 6 mm print.",
