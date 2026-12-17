@@ -1,0 +1,16 @@
+# Changelog
+
+## 1.0.0 (2026-12-17)
+
+
+### Features
+
+* design tokens and brand assets packages (DOM-77) ([28cb1d8](https://github.com/domestik-io/domestik-design/commit/28cb1d83a0eeac0ec6785332c2e63e22bf6bdae1))
+* **tokens:** add DTCG token source from Figma with structure and conformance tests ([f51d6dc](https://github.com/domestik-io/domestik-design/commit/f51d6dc688acec8e5b3542f86264124db7654c82))
+* **tokens:** generate Tailwind v4 theme, dark mode and token types ([dc2a8b8](https://github.com/domestik-io/domestik-design/commit/dc2a8b808747c10b66adcf456a7f1108baa02292))
+
+
+### Bug Fixes
+
+* **tokens:** emit dark overrides unlayered, fail on unclassified size tokens, ship LICENSE and README ([f540af5](https://github.com/domestik-io/domestik-design/commit/f540af5313fc143588dbfae9d70cf716ecbfa217))
+* **tokens:** test validation abort and tighten generated CSS lint ([8d83dfd](https://github.com/domestik-io/domestik-design/commit/8d83dfdad79292c38ef68d51e39437c7ec2f260a))
