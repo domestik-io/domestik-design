@@ -2,18 +2,21 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
     ".": {
-      "ignoreDependencies": [
-        "@commitlint/cli",
-        "@tailwindcss/cli",
-        "eslint-plugin-better-tailwindcss",
-        "tailwindcss"
-      ]
+      "ignoreDependencies": ["@commitlint/cli"]
     },
     "packages/assets": {
       "ignoreDependencies": [
         "@domestik-io/tokens",
         "@fontsource-variable/inter",
         "@fontsource-variable/jetbrains-mono"
+      ]
+    },
+    "examples/tailwind": {
+      "ignore": ["src/input.css"],
+      "ignoreDependencies": [
+        "@domestik-io/assets",
+        "@domestik-io/tokens",
+        "tailwindcss"
       ]
     }
   }

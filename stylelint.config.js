@@ -21,6 +21,11 @@ export default {
   },
   overrides: [
     {
+      // Tailwind's documented entry syntax is `@import "tailwindcss"`: url() would not resolve packages.
+      files: ["examples/tailwind/src/input.css"],
+      rules: { "import-notation": "string" },
+    },
+    {
       // Token values are the one place hex colors may live.
       files: ["packages/tokens/**/*.css"],
       rules: { "color-no-hex": null },
