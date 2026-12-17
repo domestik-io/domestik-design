@@ -56,6 +56,8 @@
   --spacing-3xl: 3rem;
   --spacing-target-min: 2.75rem;
   --spacing-target-compact: 2.25rem;
+  --spacing-icon-sm: 1.25rem;
+  --spacing-icon-md: 1.5rem;
   --container-sidebar-width: 16rem;
   --container-content-max: 74rem;
   --radius-sm: 8px;
@@ -117,6 +119,14 @@
   --text-mono-sm--line-height: 1.5;
   --text-mono-sm--letter-spacing: 0px;
   --text-mono-sm--font-weight: 400;
+  --text-brand-xl: 3.5rem;
+  --text-brand-xl--line-height: 1.0536;
+  --text-brand-xl--letter-spacing: -1.1px;
+  --text-brand-xl--font-weight: 800;
+  --text-brand-lg: 2.25rem;
+  --text-brand-lg--line-height: 1.0556;
+  --text-brand-lg--letter-spacing: -0.75px;
+  --text-brand-lg--font-weight: 800;
 }
 
 @layer base {

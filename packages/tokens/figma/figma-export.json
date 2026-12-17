@@ -100,7 +100,9 @@
         "Taille/content-max": 1184,
         "Taille/target-min": 44,
         "Taille/target-compact": 36,
-        "Taille/focus-ring": 2
+        "Taille/focus-ring": 2,
+        "Taille/icon-sm": 20,
+        "Taille/icon-md": 24
       }
     }
   ],
@@ -168,7 +170,9 @@
     "Taille/content-max": ["WIDTH_HEIGHT"],
     "Taille/target-min": ["WIDTH_HEIGHT"],
     "Taille/target-compact": ["WIDTH_HEIGHT"],
-    "Taille/focus-ring": ["STROKE_FLOAT"]
+    "Taille/focus-ring": ["STROKE_FLOAT"],
+    "Taille/icon-sm": ["WIDTH_HEIGHT"],
+    "Taille/icon-md": ["WIDTH_HEIGHT"]
   },
   "textStyles": {
     "Titres/display-lg": {
@@ -274,6 +278,22 @@
       "fontSize": 12,
       "lineHeight": 18,
       "letterSpacing": 0
+    },
+    "Titres/brand-xl": {
+      "description": "Titre de marque, supports éditoriaux (site vitrine, doc). Inter 800, interlignage 105 %.",
+      "fontFamily": "Inter",
+      "fontWeight": 800,
+      "fontSize": 56,
+      "lineHeight": 59,
+      "letterSpacing": -1.1
+    },
+    "Titres/brand-lg": {
+      "description": "Titre de marque secondaire. Inter 800, interlignage 105 %.",
+      "fontFamily": "Inter",
+      "fontWeight": 800,
+      "fontSize": 36,
+      "lineHeight": 38,
+      "letterSpacing": -0.75
     }
   },
   "brandGuidelines": {

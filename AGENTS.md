@@ -63,11 +63,12 @@ The default Tailwind scales are reset. Only the tokens make utilities. `p-4`, `t
 ### Naming and usage
 
 - Colors: `--color-<name>` gives `bg-<name>`, `text-<name>`, `border-<name>`, `ring-<name>` and the other color utilities. Each role has an `on-` partner for the content on it. Pair them: `bg-primary text-on-primary`.
-- Spacing tokens work with `p-`, `m-`, `gap-`, `size-`, `w-`, `h-`, `min-h-` and the other spacing utilities. The `target-*` spacing tokens are minimum sizes of touch targets: use `min-h-target-min` on buttons and inputs.
+- Spacing tokens work with `p-`, `m-`, `gap-`, `size-`, `w-`, `h-`, `min-h-` and the other spacing utilities. The `target-*` spacing tokens are minimum sizes of touch targets: use `min-h-target-min` on buttons and inputs. The `icon-*` spacing tokens are icon sizes: use `size-icon-sm` or `size-icon-md`.
 - Container tokens give `w-sidebar-width` and `max-w-content-max`.
 - Radius tokens give `rounded-<name>`.
 - The focus ring: use `focus-visible:ring` on every interactive element, and pick the color with `ring-<color>`.
 - Text styles give `text-<style>`. Each one sets size, line height, letter spacing and weight together. Do not add `leading-*`, `tracking-*` or another size next to it.
+- `text-brand-xl` and `text-brand-lg` are the brand display headings (Inter Extra Bold, line height 105%): brand titles, covers and key figures on editorial pages. Use the `headline-*` and `title-*` styles for the headings of an app screen.
 - `text-mono-*` sets the size only. Always add `font-mono` next to it: `font-mono text-mono-md`.
 - `font-sans` (Inter) and `font-mono` (JetBrains Mono) are the families. Font weights (`font-bold`) and the Tailwind defaults for breakpoints, easing, animation, blur and aspect ratio still work.
 - `outline-variant` is a decorative divider with a low contrast. Never use it as the only boundary of a control. Use `outline` for that.
@@ -87,10 +88,6 @@ Figma has no token for these, so the code has none either:
 - shadows (`shadow-*`)
 - numeric spacing (`p-4`, and also `p-0`, `m-0`, `inset-0`: no number works). `p-px`, `w-full` and fractions (`w-1/2`) remain
 - default text sizes (`text-sm`)
-- icon sizes
-- brand display headings (Inter Extra Bold, 800, line height 105%): the brand guidelines describe them, but Figma has no text style yet
-
-Icon size and brand display headings are known gaps in the Figma file.
 
 The rule: never add a token in code. Create the token in Figma first, then sync it. See `docs/figma-sync.md` in the design repo.
 

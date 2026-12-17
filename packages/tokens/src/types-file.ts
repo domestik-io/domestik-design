@@ -9,11 +9,7 @@ function groups(tokens: ThemeTokens): [string, string, string[]][] {
     entries.map((entry) => entry.name);
   return [
     ["colorTokens", "ColorToken", names(named.colors)],
-    [
-      "spacingTokens",
-      "SpacingToken",
-      names([...named.spacing, ...named.targets]),
-    ],
+    ["spacingTokens", "SpacingToken", names(named.spacingScale)],
     ["containerTokens", "ContainerToken", names(named.containers)],
     ["radiusTokens", "RadiusToken", names(named.radius)],
     ["textStyleTokens", "TextStyleToken", names(named.textStyles)],

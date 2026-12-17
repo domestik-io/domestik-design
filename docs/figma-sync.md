@@ -54,4 +54,4 @@ The raw Figma exports are the only place besides `packages/tokens` where hex col
 
 ## Add something that Figma does not have
 
-Shadows, numeric spacing, default text sizes, icon sizes and brand display headings have no token. Do not add them in code. Create the variable or the style in Figma, then run the sync above.
+Shadows, numeric spacing and default text sizes have no token. Do not add them in code. Create the variable or the style in Figma, then run the sync above.

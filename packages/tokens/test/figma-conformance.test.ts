@@ -71,7 +71,7 @@ describe("Figma snapshot conformance: variables", () => {
     const [light, dark, dimensions] = snapshot.collections;
     expect(Object.keys(light?.variables ?? {})).toHaveLength(33);
     expect(Object.keys(dark?.variables ?? {})).toHaveLength(33);
-    expect(Object.keys(dimensions?.variables ?? {})).toHaveLength(16);
+    expect(Object.keys(dimensions?.variables ?? {})).toHaveLength(18);
   });
 
   for (const collection of snapshot.collections) {
@@ -151,7 +151,7 @@ describe("Figma snapshot conformance: uniqueness", () => {
     }
     const duplicated = [...seen].filter(([, paths]) => paths.length !== 1);
     expect(duplicated).toEqual([]);
-    expect(seen.size).toBe(33 + 33 + 16 + 13);
+    expect(seen.size).toBe(33 + 33 + 18 + 15);
   });
 });
 

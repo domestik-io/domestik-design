@@ -11,20 +11,22 @@ async function dist(name: string): Promise<string> {
 }
 
 describe("token-name types", () => {
-  it("lists 33 unique colors and 13 text styles", async () => {
+  it("lists 33 unique colors and 15 text styles", async () => {
     const module = (await import("../dist/index.js")) as {
       colorTokens: readonly string[];
       textStyleTokens: readonly string[];
       fontFamilyTokens: readonly string[];
     };
     expect(new Set(module.colorTokens).size).toBe(33);
-    expect(module.textStyleTokens).toHaveLength(13);
+    expect(module.textStyleTokens).toHaveLength(15);
     expect(module.fontFamilyTokens).toEqual(["sans", "mono"]);
   });
 
   it("names tokens as Tailwind utilities do", () => {
     expect(js).toContain('"on-surface"');
     expect(js).toContain('"target-min"');
+    expect(js).toContain('"icon-md"');
+    expect(js).toContain('"brand-xl"');
     expect(js).toContain('"content-max"');
     expect(js).not.toContain("color.");
   });

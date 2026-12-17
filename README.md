@@ -66,7 +66,7 @@ The files are in `@domestik-io/assets/logo/*` and `@domestik-io/assets/favicon/*
 
 A token that is not in Figma does not exist. To add or change one, change Figma first, then run the sync: see [docs/figma-sync.md](docs/figma-sync.md). A conformance test compares the tokens with the Figma snapshot, and CI fails if they differ.
 
-Some things have no token in Figma yet: shadows, numeric spacing, default text sizes, icon sizes and brand display headings.
+Some things have no token in Figma yet: shadows, numeric spacing and default text sizes.
 
 ## Development
 
