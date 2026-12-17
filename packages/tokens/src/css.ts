@@ -79,7 +79,7 @@ export function renderThemeCss(tokens: ThemeTokens): string {
     ...named.colors.map(
       ({ name, token }) => `--color-${name}: ${token.value.hex};`,
     ),
-    ...[...named.spacing, ...named.targets, ...named.icons].map(
+    ...named.spacingScale.map(
       ({ name, token }) => `--spacing-${name}: ${rem(token.value)};`,
     ),
     ...named.containers.map(

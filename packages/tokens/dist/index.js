@@ -3,5 +3,5 @@ export const colorTokens = ["surface", "surface-container-low", "surface-contain
 export const spacingTokens = ["xs", "sm", "md", "lg", "xl", "2xl", "3xl", "target-min", "target-compact", "icon-sm", "icon-md"];
 export const containerTokens = ["sidebar-width", "content-max"];
 export const radiusTokens = ["sm", "md", "card", "full"];
-export const textStyleTokens = ["brand-xl", "brand-lg", "display-lg", "display-lg-mobile", "headline-lg", "headline-md", "title-md", "body-md", "body-sm", "label-lg", "label-md", "label-sm", "mono-lg", "mono-md", "mono-sm"];
+export const textStyleTokens = ["display-lg", "display-lg-mobile", "headline-lg", "headline-md", "title-md", "body-md", "body-sm", "label-lg", "label-md", "label-sm", "mono-lg", "mono-md", "mono-sm", "brand-xl", "brand-lg"];
 export const fontFamilyTokens = ["sans", "mono"];

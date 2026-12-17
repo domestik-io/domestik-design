@@ -67,14 +67,6 @@
   --default-ring-width: 2px;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", "Menlo", monospace;
-  --text-brand-xl: 3.5rem;
-  --text-brand-xl--line-height: 1.0536;
-  --text-brand-xl--letter-spacing: -1.1px;
-  --text-brand-xl--font-weight: 800;
-  --text-brand-lg: 2.25rem;
-  --text-brand-lg--line-height: 1.0556;
-  --text-brand-lg--letter-spacing: -0.75px;
-  --text-brand-lg--font-weight: 800;
   --text-display-lg: 2.25rem;
   --text-display-lg--line-height: 1.2222;
   --text-display-lg--letter-spacing: -0.75px;
@@ -127,6 +119,14 @@
   --text-mono-sm--line-height: 1.5;
   --text-mono-sm--letter-spacing: 0px;
   --text-mono-sm--font-weight: 400;
+  --text-brand-xl: 3.5rem;
+  --text-brand-xl--line-height: 1.0536;
+  --text-brand-xl--letter-spacing: -1.1px;
+  --text-brand-xl--font-weight: 800;
+  --text-brand-lg: 2.25rem;
+  --text-brand-lg--line-height: 1.0556;
+  --text-brand-lg--letter-spacing: -0.75px;
+  --text-brand-lg--font-weight: 800;
 }
 
 @layer base {

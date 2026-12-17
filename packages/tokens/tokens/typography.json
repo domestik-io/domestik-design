@@ -16,48 +16,6 @@
   },
   "text": {
     "$type": "typography",
-    "brand-xl": {
-      "$description": "Titre de marque, supports éditoriaux (site vitrine, doc). Inter 800, interlignage 105 %.",
-      "$value": {
-        "fontFamily": "{font-family.sans}",
-        "fontSize": {
-          "value": 56,
-          "unit": "px"
-        },
-        "fontWeight": 800,
-        "letterSpacing": {
-          "value": -1.1,
-          "unit": "px"
-        },
-        "lineHeight": 1.0536
-      },
-      "$extensions": {
-        "io.domestik.figma": {
-          "style": "Titres/brand-xl"
-        }
-      }
-    },
-    "brand-lg": {
-      "$description": "Titre de marque secondaire. Inter 800, interlignage 105 %.",
-      "$value": {
-        "fontFamily": "{font-family.sans}",
-        "fontSize": {
-          "value": 36,
-          "unit": "px"
-        },
-        "fontWeight": 800,
-        "letterSpacing": {
-          "value": -0.75,
-          "unit": "px"
-        },
-        "lineHeight": 1.0556
-      },
-      "$extensions": {
-        "io.domestik.figma": {
-          "style": "Titres/brand-lg"
-        }
-      }
-    },
     "display-lg": {
       "$description": "Titre d'écran vide",
       "$value": {
@@ -328,6 +286,48 @@
       "$extensions": {
         "io.domestik.figma": {
           "style": "Technique/mono-sm"
+        }
+      }
+    },
+    "brand-xl": {
+      "$description": "Titre de marque, supports éditoriaux (site vitrine, doc). Inter 800, interlignage 105 %.",
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": {
+          "value": 56,
+          "unit": "px"
+        },
+        "fontWeight": 800,
+        "letterSpacing": {
+          "value": -1.1,
+          "unit": "px"
+        },
+        "lineHeight": 1.0536
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "style": "Titres/brand-xl"
+        }
+      }
+    },
+    "brand-lg": {
+      "$description": "Titre de marque secondaire. Inter 800, interlignage 105 %.",
+      "$value": {
+        "fontFamily": "{font-family.sans}",
+        "fontSize": {
+          "value": 36,
+          "unit": "px"
+        },
+        "fontWeight": 800,
+        "letterSpacing": {
+          "value": -0.75,
+          "unit": "px"
+        },
+        "lineHeight": 1.0556
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "style": "Titres/brand-lg"
         }
       }
     }

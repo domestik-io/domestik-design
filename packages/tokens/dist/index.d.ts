@@ -7,7 +7,7 @@ export declare const containerTokens: readonly ["sidebar-width", "content-max"];
 export type ContainerToken = (typeof containerTokens)[number];
 export declare const radiusTokens: readonly ["sm", "md", "card", "full"];
 export type RadiusToken = (typeof radiusTokens)[number];
-export declare const textStyleTokens: readonly ["brand-xl", "brand-lg", "display-lg", "display-lg-mobile", "headline-lg", "headline-md", "title-md", "body-md", "body-sm", "label-lg", "label-md", "label-sm", "mono-lg", "mono-md", "mono-sm"];
+export declare const textStyleTokens: readonly ["display-lg", "display-lg-mobile", "headline-lg", "headline-md", "title-md", "body-md", "body-sm", "label-lg", "label-md", "label-sm", "mono-lg", "mono-md", "mono-sm", "brand-xl", "brand-lg"];
 export type TextStyleToken = (typeof textStyleTokens)[number];
 export declare const fontFamilyTokens: readonly ["sans", "mono"];
 export type FontFamilyToken = (typeof fontFamilyTokens)[number];

@@ -89,6 +89,8 @@ describe("Tailwind build with the tokens", () => {
     ".max-w-content-max",
     ".w-sidebar-width",
     ".min-h-target-min",
+    ".size-icon-md",
+    ".text-brand-xl",
     ".text-body-md",
     ".font-mono",
   ])("generates %s", (selector) => {

@@ -27,6 +27,8 @@ export interface NamedTokens {
   targets: ReturnType<typeof named<"dimension">>;
   /** `size.icon-*`, which join the spacing scale too (`size-icon-md`). */
   icons: ReturnType<typeof named<"dimension">>;
+  /** The whole spacing scale: spacing, then targets, then icons. */
+  spacingScale: ReturnType<typeof named<"dimension">>;
   focusRing: OfType<"dimension">;
   fonts: ReturnType<typeof named<"fontFamily">>;
   textStyles: ReturnType<typeof named<"typography">>;
@@ -55,13 +57,17 @@ export function nameTokens(tokens: ThemeTokens): NamedTokens {
       `unclassified size token(s): ${unclassified.map(({ name }) => `size.${name}`).join(", ")}`,
     );
   }
+  const spacing = named(tokens.dimension, "dimension", "spacing");
+  const targets = sizes.filter((entry) => isTarget(entry.name));
+  const icons = sizes.filter((entry) => isIcon(entry.name));
   return {
     colors: named(tokens.colorLight, "color", "color"),
-    spacing: named(tokens.dimension, "dimension", "spacing"),
+    spacing,
     radius: named(tokens.dimension, "dimension", "radius"),
     containers: sizes.filter((entry) => CONTAINERS.has(entry.name)),
-    targets: sizes.filter((entry) => isTarget(entry.name)),
-    icons: sizes.filter((entry) => isIcon(entry.name)),
+    targets,
+    icons,
+    spacingScale: [...spacing, ...targets, ...icons],
     focusRing: focusRing.token,
     fonts: named(tokens.typography, "fontFamily", "font-family"),
     textStyles: named(tokens.typography, "typography", "text"),
