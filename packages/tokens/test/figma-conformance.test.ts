@@ -110,11 +110,6 @@ describe("Figma snapshot conformance: variables", () => {
 });
 
 describe("Figma snapshot conformance: text styles", () => {
-  const families: Record<string, string> = {
-    Inter: "Inter",
-    "JetBrains Mono": "JetBrains Mono",
-  };
-
   for (const [style, expected] of Object.entries(snapshot.textStyles)) {
     it(`${style} matches`, () => {
       const token = tokensByFile.typography.find(
@@ -128,7 +123,7 @@ describe("Figma snapshot conformance: text styles", () => {
         letterSpacing: { value: number; unit: string };
         lineHeight: number;
       };
-      expect(value.fontFamily[0]).toBe(families[expected.fontFamily]);
+      expect(value.fontFamily[0]).toBe(expected.fontFamily);
       expect(pxOf(value.fontSize)).toBe(expected.fontSize);
       expect(value.fontWeight).toBe(expected.fontWeight);
       expect(pxOf(value.letterSpacing)).toBe(expected.letterSpacing);
@@ -138,6 +133,26 @@ describe("Figma snapshot conformance: text styles", () => {
       expect(token?.description).toBe(expected.description);
     });
   }
+});
+
+describe("Figma snapshot conformance: uniqueness", () => {
+  it("each (collection, variable) and each style origin appears on exactly one token", () => {
+    const seen = new Map<string, string[]>();
+    for (const token of Object.values(tokensByFile).flat()) {
+      const o = origin(token);
+      const key =
+        typeof o.style === "string"
+          ? `style:${o.style}`
+          : typeof o.variable === "string"
+            ? `variable:${String(o.collection)}:${o.variable}`
+            : undefined;
+      if (key === undefined) continue;
+      seen.set(key, [...(seen.get(key) ?? []), token.path.join(".")]);
+    }
+    const duplicated = [...seen].filter(([, paths]) => paths.length !== 1);
+    expect(duplicated).toEqual([]);
+    expect(seen.size).toBe(33 + 33 + 16 + 13);
+  });
 });
 
 describe("Figma snapshot conformance: no orphans", () => {

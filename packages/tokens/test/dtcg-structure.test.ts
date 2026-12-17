@@ -38,6 +38,24 @@ describe("token files", () => {
     expect(paths(sources.colorDark)).toEqual(paths(sources.colorLight));
   });
 
+  it("defines the font stacks exactly", () => {
+    const stacks = Object.fromEntries(
+      flattenTokens(sources.typography)
+        .filter((token) => token.path[0] === "font-family")
+        .map((token) => [token.path.join("."), token.value]),
+    );
+    expect(stacks).toEqual({
+      "font-family.sans": ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
+      "font-family.mono": [
+        "JetBrains Mono",
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "monospace",
+      ],
+    });
+  });
+
   it("resolves typography aliases to the font stacks", () => {
     const body = flattenTokens(sources.typography).find(
       (token) => token.path.join(".") === "text.body-md",
@@ -52,14 +70,12 @@ describe("token files", () => {
 describe("validateTokenTree negative cases", () => {
   it("rejects a token without a resolvable $type", () => {
     const errors = messages({ a: { $value: 1 } });
-    expect(errors).toContainEqual(
-      expect.stringContaining("a: no resolvable $type"),
-    );
+    expect(errors).toEqual(["a: no resolvable $type"]);
   });
 
   it("rejects an unknown $type", () => {
     const errors = messages({ a: { $type: "gradient", $value: 1 } });
-    expect(errors).toContainEqual(expect.stringContaining("unknown $type"));
+    expect(errors).toEqual(['a: unknown $type "gradient"']);
   });
 
   it("inherits $type from the group", () => {
@@ -70,28 +86,30 @@ describe("validateTokenTree negative cases", () => {
     const errors = messages({
       c: { $type: "color", $value: { ...red, hex: "#00ff00" } },
     });
-    expect(errors).toContainEqual(expect.stringContaining("hex"));
+    expect(errors).toEqual([
+      "c: hex #00ff00 does not match components (#ff0000)",
+    ]);
   });
 
   it("rejects an uppercase hex", () => {
     const errors = messages({
       c: { $type: "color", $value: { ...red, hex: "#FF0000" } },
     });
-    expect(errors).toContainEqual(expect.stringContaining("hex"));
+    expect(errors).toEqual(["c: hex must be a lowercase #rrggbb string"]);
   });
 
   it("rejects color components outside 0..1", () => {
     const errors = messages({
       c: { $type: "color", $value: { ...red, components: [255, 0, 0] } },
     });
-    expect(errors).toContainEqual(expect.stringContaining("components"));
+    expect(errors).toEqual(["c: components must be three numbers in 0..1"]);
   });
 
   it("rejects a dangling alias", () => {
     const errors = messages({
       a: { $type: "number", $value: "{missing.token}" },
     });
-    expect(errors).toContainEqual(expect.stringContaining("missing.token"));
+    expect(errors).toEqual(["a: alias {missing.token} has no target"]);
   });
 
   it("rejects an alias cycle", () => {
@@ -99,29 +117,47 @@ describe("validateTokenTree negative cases", () => {
       a: { $type: "number", $value: "{b}" },
       b: { $type: "number", $value: "{a}" },
     });
-    expect(errors).toContainEqual(expect.stringContaining("cycle"));
+    expect(errors).toEqual([
+      "a: alias cycle: a -> b -> a",
+      "b: alias cycle: b -> a -> b",
+    ]);
   });
 
   it("rejects a name containing a dot", () => {
     const errors = messages({ "a.b": { $type: "number", $value: 1 } });
-    expect(errors).toContainEqual(expect.stringContaining('"a.b"'));
+    expect(errors).toEqual([
+      'a.b: name "a.b" must not contain "{", "}" or "."',
+    ]);
   });
 
   it("rejects names containing braces", () => {
-    expect(messages({ "a{b": { $type: "number", $value: 1 } })).not.toEqual([]);
-    expect(messages({ "a}b": { $type: "number", $value: 1 } })).not.toEqual([]);
+    for (const name of ["a{b", "a}b"]) {
+      expect(messages({ [name]: { $type: "number", $value: 1 } })).toEqual([
+        `${name}: name "${name}" must not contain "{", "}" or "."`,
+      ]);
+    }
   });
 
   it("rejects an unknown $-prefixed key", () => {
     const errors = messages({ a: { $type: "number", $value: 1, $foo: true } });
-    expect(errors).toContainEqual(expect.stringContaining("$foo"));
+    expect(errors).toEqual(['a: unknown key "$foo"']);
+  });
+
+  it("rejects a node with $type but neither $value nor child tokens", () => {
+    expect(messages({ a: { $type: "number" } })).toEqual([
+      "a: token has no $value",
+    ]);
+  });
+
+  it("accepts a group that holds tokens", () => {
+    expect(messages({ g: { $type: "number", a: { $value: 1 } } })).toEqual([]);
   });
 
   it("rejects a dimension unit other than px or rem", () => {
     const errors = messages({
       d: { $type: "dimension", $value: { value: 1, unit: "em" } },
     });
-    expect(errors).toContainEqual(expect.stringContaining("unit"));
+    expect(errors).toEqual(['d: unit must be "px" or "rem"']);
   });
 
   it("rejects a typography value with a missing property", () => {
@@ -136,7 +172,7 @@ describe("validateTokenTree negative cases", () => {
         },
       },
     });
-    expect(errors).toContainEqual(expect.stringContaining("lineHeight"));
+    expect(errors).toEqual(["t: lineHeight is required"]);
   });
 
   it("rejects a typography property of the wrong sub-type", () => {
@@ -152,7 +188,7 @@ describe("validateTokenTree negative cases", () => {
         },
       },
     });
-    expect(errors).toContainEqual(expect.stringContaining("fontSize"));
+    expect(errors).toEqual(["t: fontSize: dimension value must be an object"]);
   });
 });
 

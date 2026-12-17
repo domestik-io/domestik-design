@@ -128,6 +128,10 @@ function structureErrors(tree: TokenTree): ValidationError[] {
   function walk(node: Record<string, unknown>, path: string[]): void {
     const label = path.join(".") || "(root)";
     const isToken = "$value" in node;
+    const hasChildren = Object.keys(node).some((key) => !key.startsWith("$"));
+    if (!isToken && !hasChildren && path.length > 0) {
+      errors.push({ path: label, message: "token has no $value" });
+    }
     const allowed = isToken ? TOKEN_KEYS : GROUP_KEYS;
     for (const [key, child] of Object.entries(node)) {
       if (key.startsWith("$")) {
