@@ -6,6 +6,10 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release-please:
     runs-on: ubuntu-latest
@@ -43,9 +47,21 @@ jobs:
       # pnpm rewrites workspace:* ranges; prepack builds the assets dist.
       - name: Publish released packages
         run: |
+          failed=0
           for dir in $(jq -r '.[]' <<<"$PATHS_RELEASED"); do
-            (cd "$dir" && pnpm publish --access public --no-git-checks)
+            name=$(jq -r .name "$dir/package.json")
+            version=$(jq -r .version "$dir/package.json")
+            # A re-run must not fail on a package that is already on npm.
+            if [ "$(npm view "$name@$version" version 2>/dev/null)" = "$version" ]; then
+              echo "Skipping $name@$version: already published"
+              continue
+            fi
+            if ! (cd "$dir" && pnpm publish --access public --no-git-checks); then
+              echo "::error::Publishing $name@$version failed"
+              failed=1
+            fi
           done
+          exit "$failed"
         env:
           PATHS_RELEASED: ${{ needs.release-please.outputs.paths_released }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
