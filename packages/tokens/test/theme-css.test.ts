@@ -88,10 +88,23 @@ describe("theme.css", () => {
     expect(css).toContain("--text-body-md--font-weight: 400;");
     expect(css).toContain("--spacing-xs: 0.25rem;");
     expect(css).toContain("--spacing-target-min: 2.75rem;");
+    expect(css).toContain("--spacing-icon-sm: 1.25rem;");
+    expect(css).toContain("--spacing-icon-md: 1.5rem;");
     expect(css).toContain("--container-content-max: 74rem;");
     expect(css).toContain("--radius-full: 9999px;");
     expect(css).toContain("--default-ring-width: 2px;");
     expect(css).not.toMatch(/\d\.\d*0(rem|px)\b/);
+  });
+
+  it("emits the brand display headings in Inter Extra Bold", () => {
+    expect(css).toContain("--text-brand-xl: 3.5rem;");
+    expect(css).toContain("--text-brand-xl--line-height: 1.0536;");
+    expect(css).toContain("--text-brand-xl--letter-spacing: -1.1px;");
+    expect(css).toContain("--text-brand-xl--font-weight: 800;");
+    expect(css).toContain("--text-brand-lg: 2.25rem;");
+    expect(css).toContain("--text-brand-lg--line-height: 1.0556;");
+    expect(css).toContain("--text-brand-lg--letter-spacing: -0.75px;");
+    expect(css).toContain("--text-brand-lg--font-weight: 800;");
   });
 
   it("has no trailing whitespace", () => {

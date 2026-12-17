@@ -214,6 +214,32 @@
           "scopes": ["STROKE_FLOAT"]
         }
       }
+    },
+    "icon-sm": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Taille/icon-sm",
+          "scopes": ["WIDTH_HEIGHT"]
+        }
+      }
+    },
+    "icon-md": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Taille/icon-md",
+          "scopes": ["WIDTH_HEIGHT"]
+        }
+      }
     }
   }
 }

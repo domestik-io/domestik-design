@@ -12,7 +12,7 @@ function groups(tokens: ThemeTokens): [string, string, string[]][] {
     [
       "spacingTokens",
       "SpacingToken",
-      names([...named.spacing, ...named.targets]),
+      names([...named.spacing, ...named.targets, ...named.icons]),
     ],
     ["containerTokens", "ContainerToken", names(named.containers)],
     ["radiusTokens", "RadiusToken", names(named.radius)],

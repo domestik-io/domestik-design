@@ -25,6 +25,8 @@ export interface NamedTokens {
   containers: ReturnType<typeof named<"dimension">>;
   /** `size.target-*`, which join the spacing scale. */
   targets: ReturnType<typeof named<"dimension">>;
+  /** `size.icon-*`, which join the spacing scale too (`size-icon-md`). */
+  icons: ReturnType<typeof named<"dimension">>;
   focusRing: OfType<"dimension">;
   fonts: ReturnType<typeof named<"fontFamily">>;
   textStyles: ReturnType<typeof named<"typography">>;
@@ -34,6 +36,8 @@ const CONTAINERS = new Set(["sidebar-width", "content-max"]);
 
 const isTarget = (name: string): boolean => name.startsWith("target-");
 
+const isIcon = (name: string): boolean => name.startsWith("icon-");
+
 export function nameTokens(tokens: ThemeTokens): NamedTokens {
   const sizes = named(tokens.dimension, "dimension", "size");
   const focusRing = sizes.find((entry) => entry.name === "focus-ring");
@@ -41,7 +45,10 @@ export function nameTokens(tokens: ThemeTokens): NamedTokens {
   // A size token outside these groups would silently vanish from theme.css.
   const unclassified = sizes.filter(
     ({ name }) =>
-      !CONTAINERS.has(name) && !isTarget(name) && name !== "focus-ring",
+      !CONTAINERS.has(name) &&
+      !isTarget(name) &&
+      !isIcon(name) &&
+      name !== "focus-ring",
   );
   if (unclassified.length > 0) {
     throw new Error(
@@ -54,6 +61,7 @@ export function nameTokens(tokens: ThemeTokens): NamedTokens {
     radius: named(tokens.dimension, "dimension", "radius"),
     containers: sizes.filter((entry) => CONTAINERS.has(entry.name)),
     targets: sizes.filter((entry) => isTarget(entry.name)),
+    icons: sizes.filter((entry) => isIcon(entry.name)),
     focusRing: focusRing.token,
     fonts: named(tokens.typography, "fontFamily", "font-family"),
     textStyles: named(tokens.typography, "typography", "text"),
