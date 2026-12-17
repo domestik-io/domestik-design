@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.0](https://github.com/domestik-io/domestik-design/compare/tokens-v1.0.0...tokens-v1.1.0) (2026-12-17)
+
+
+### Features
+
+* **tokens:** add icon sizes and brand display headings ([ededd87](https://github.com/domestik-io/domestik-design/commit/ededd87bb54055e2719dce657e74eeb8fa39c525))
+* **tokens:** add icon sizes and brand display headings ([c9bb102](https://github.com/domestik-io/domestik-design/commit/c9bb10214a784cb8e0712f307969f03fdce742f6))
+
 ## 1.0.0 (2026-12-17)
 
 
