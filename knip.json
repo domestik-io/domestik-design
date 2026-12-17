@@ -13,6 +13,9 @@
     },
     "packages/*": {
       "entry": ["scripts/**/*.ts", "test/**/*.ts"]
+    },
+    "packages/tokens": {
+      "entry": ["src/**/*.ts", "test/**/*.ts"]
     }
   }
 }

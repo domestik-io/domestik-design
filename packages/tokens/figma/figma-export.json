@@ -1,0 +1,330 @@
+{
+  "$comment": "Raw snapshot of Figma file 1LD0yIIDsxvJyGgaIKRkrI, page 'Design system', read with the Figma MCP (use_figma, Plugin API: getLocalVariableCollectionsAsync / getLocalTextStylesAsync) on 2026-12-17. Do not edit by hand: re-export from Figma.",
+  "fileKey": "1LD0yIIDsxvJyGgaIKRkrI",
+  "exportedAt": "2026-12-17",
+  "collections": [
+    {
+      "name": "Couleurs · Clair",
+      "mode": "Clair",
+      "variables": {
+        "Surfaces/surface": "#f8f9fb",
+        "Surfaces/surface-container-low": "#ffffff",
+        "Surfaces/surface-container": "#f1f3f7",
+        "Surfaces/surface-container-high": "#e5e8ef",
+        "Texte/on-surface": "#0b1020",
+        "Texte/on-surface-variant": "#46464c",
+        "Bordures/outline": "#727279",
+        "Bordures/outline-variant": "#e3e2e9",
+        "Primaire/primary": "#0b1020",
+        "Primaire/on-primary": "#ffffff",
+        "Primaire/primary-container": "#eff0ff",
+        "Primaire/on-primary-container": "#0b1020",
+        "Primaire/secondary": "#414658",
+        "Primaire/on-secondary": "#ffffff",
+        "États/success": "#006e2d",
+        "États/on-success": "#ffffff",
+        "États/success-container": "#e6f6ec",
+        "États/on-success-container": "#003914",
+        "États/warning": "#904d00",
+        "États/on-warning": "#ffffff",
+        "États/warning-container": "#fff3e0",
+        "États/on-warning-container": "#4d2600",
+        "États/error": "#ba1a1a",
+        "États/on-error": "#ffffff",
+        "États/error-container": "#ffedea",
+        "États/on-error-container": "#690005",
+        "Marque/brand-navy": "#0b1020",
+        "Marque/brand-yellow": "#facc15",
+        "Marque/on-brand-yellow": "#0b1020",
+        "Barre latérale/sidebar-surface": "#161b2b",
+        "Barre latérale/sidebar-on-surface": "#f1f0f7",
+        "Barre latérale/sidebar-muted": "#a6aac0",
+        "Barre latérale/sidebar-border": "#2b3041"
+      }
+    },
+    {
+      "name": "Couleurs · Sombre",
+      "mode": "Sombre",
+      "variables": {
+        "Surfaces/surface": "#0f1424",
+        "Surfaces/surface-container-low": "#161b2b",
+        "Surfaces/surface-container": "#1e2436",
+        "Surfaces/surface-container-high": "#2b3041",
+        "Texte/on-surface": "#f1f0f7",
+        "Texte/on-surface-variant": "#a6aac0",
+        "Bordures/outline": "#8b90a5",
+        "Bordures/outline-variant": "#2b3041",
+        "Primaire/primary": "#facc15",
+        "Primaire/on-primary": "#0b1020",
+        "Primaire/primary-container": "#3c2f00",
+        "Primaire/on-primary-container": "#ffe083",
+        "Primaire/secondary": "#c1c5dc",
+        "Primaire/on-secondary": "#161b2b",
+        "États/success": "#43c265",
+        "États/on-success": "#002109",
+        "États/success-container": "#003914",
+        "États/on-success-container": "#c5ffc8",
+        "États/warning": "#fa9129",
+        "États/on-warning": "#2f1500",
+        "États/warning-container": "#4d2600",
+        "États/on-warning-container": "#ffdcc3",
+        "États/error": "#ff897d",
+        "États/on-error": "#410002",
+        "États/error-container": "#690005",
+        "États/on-error-container": "#ffdad6",
+        "Marque/brand-navy": "#0b1020",
+        "Marque/brand-yellow": "#facc15",
+        "Marque/on-brand-yellow": "#0b1020",
+        "Barre latérale/sidebar-surface": "#161b2b",
+        "Barre latérale/sidebar-on-surface": "#f1f0f7",
+        "Barre latérale/sidebar-muted": "#a6aac0",
+        "Barre latérale/sidebar-border": "#2b3041"
+      }
+    },
+    {
+      "name": "Dimensions",
+      "mode": "Valeur",
+      "variables": {
+        "Espacement/space-xs": 4,
+        "Espacement/space-sm": 8,
+        "Espacement/space-md": 12,
+        "Espacement/space-lg": 16,
+        "Espacement/space-xl": 24,
+        "Espacement/space-2xl": 32,
+        "Espacement/space-3xl": 48,
+        "Rayon/radius-sm": 8,
+        "Rayon/radius-md": 10,
+        "Rayon/radius-card": 14,
+        "Rayon/radius-full": 9999,
+        "Taille/sidebar-width": 256,
+        "Taille/content-max": 1184,
+        "Taille/target-min": 44,
+        "Taille/target-compact": 36,
+        "Taille/focus-ring": 2
+      }
+    }
+  ],
+  "variableScopes": {
+    "Surfaces/surface": ["FRAME_FILL", "SHAPE_FILL"],
+    "Surfaces/surface-container-low": ["FRAME_FILL", "SHAPE_FILL"],
+    "Surfaces/surface-container": ["FRAME_FILL", "SHAPE_FILL"],
+    "Surfaces/surface-container-high": ["FRAME_FILL", "SHAPE_FILL"],
+    "Texte/on-surface": ["SHAPE_FILL", "TEXT_FILL"],
+    "Texte/on-surface-variant": ["SHAPE_FILL", "TEXT_FILL"],
+    "Bordures/outline": ["STROKE_COLOR"],
+    "Bordures/outline-variant": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"],
+    "Primaire/primary": [
+      "FRAME_FILL",
+      "SHAPE_FILL",
+      "TEXT_FILL",
+      "STROKE_COLOR"
+    ],
+    "Primaire/on-primary": ["SHAPE_FILL", "TEXT_FILL"],
+    "Primaire/primary-container": ["FRAME_FILL", "SHAPE_FILL"],
+    "Primaire/on-primary-container": ["SHAPE_FILL", "TEXT_FILL"],
+    "Primaire/secondary": [
+      "FRAME_FILL",
+      "SHAPE_FILL",
+      "TEXT_FILL",
+      "STROKE_COLOR"
+    ],
+    "Primaire/on-secondary": ["SHAPE_FILL", "TEXT_FILL"],
+    "États/success": ["FRAME_FILL", "SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"],
+    "États/on-success": ["SHAPE_FILL", "TEXT_FILL"],
+    "États/success-container": ["FRAME_FILL", "SHAPE_FILL"],
+    "États/on-success-container": ["SHAPE_FILL", "TEXT_FILL"],
+    "États/warning": ["FRAME_FILL", "SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"],
+    "États/on-warning": ["SHAPE_FILL", "TEXT_FILL"],
+    "États/warning-container": ["FRAME_FILL", "SHAPE_FILL"],
+    "États/on-warning-container": ["SHAPE_FILL", "TEXT_FILL"],
+    "États/error": ["FRAME_FILL", "SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"],
+    "États/on-error": ["SHAPE_FILL", "TEXT_FILL"],
+    "États/error-container": ["FRAME_FILL", "SHAPE_FILL"],
+    "États/on-error-container": ["SHAPE_FILL", "TEXT_FILL"],
+    "Marque/brand-navy": ["FRAME_FILL", "SHAPE_FILL"],
+    "Marque/brand-yellow": [
+      "FRAME_FILL",
+      "SHAPE_FILL",
+      "TEXT_FILL",
+      "STROKE_COLOR"
+    ],
+    "Marque/on-brand-yellow": ["SHAPE_FILL", "TEXT_FILL"],
+    "Barre latérale/sidebar-surface": ["FRAME_FILL", "SHAPE_FILL"],
+    "Barre latérale/sidebar-on-surface": ["SHAPE_FILL", "TEXT_FILL"],
+    "Barre latérale/sidebar-muted": ["SHAPE_FILL", "TEXT_FILL"],
+    "Barre latérale/sidebar-border": ["STROKE_COLOR"],
+    "Espacement/space-xs": ["GAP"],
+    "Espacement/space-sm": ["GAP"],
+    "Espacement/space-md": ["GAP"],
+    "Espacement/space-lg": ["GAP"],
+    "Espacement/space-xl": ["GAP"],
+    "Espacement/space-2xl": ["GAP"],
+    "Espacement/space-3xl": ["GAP"],
+    "Rayon/radius-sm": ["CORNER_RADIUS"],
+    "Rayon/radius-md": ["CORNER_RADIUS"],
+    "Rayon/radius-card": ["CORNER_RADIUS"],
+    "Rayon/radius-full": ["CORNER_RADIUS"],
+    "Taille/sidebar-width": ["WIDTH_HEIGHT"],
+    "Taille/content-max": ["WIDTH_HEIGHT"],
+    "Taille/target-min": ["WIDTH_HEIGHT"],
+    "Taille/target-compact": ["WIDTH_HEIGHT"],
+    "Taille/focus-ring": ["STROKE_FLOAT"]
+  },
+  "textStyles": {
+    "Titres/display-lg": {
+      "description": "Titre d'écran vide",
+      "fontFamily": "Inter",
+      "fontWeight": 700,
+      "fontSize": 36,
+      "lineHeight": 44,
+      "letterSpacing": -0.75
+    },
+    "Titres/display-lg-mobile": {
+      "description": "display-lg sous 768px",
+      "fontFamily": "Inter",
+      "fontWeight": 700,
+      "fontSize": 28,
+      "lineHeight": 34,
+      "letterSpacing": -0.5
+    },
+    "Titres/headline-lg": {
+      "description": "Titre de page",
+      "fontFamily": "Inter",
+      "fontWeight": 600,
+      "fontSize": 24,
+      "lineHeight": 32,
+      "letterSpacing": -0.4
+    },
+    "Titres/headline-md": {
+      "description": "Titre de section",
+      "fontFamily": "Inter",
+      "fontWeight": 600,
+      "fontSize": 18,
+      "lineHeight": 26,
+      "letterSpacing": -0.2
+    },
+    "Titres/title-md": {
+      "description": "Titre de carte",
+      "fontFamily": "Inter",
+      "fontWeight": 600,
+      "fontSize": 16,
+      "lineHeight": 24,
+      "letterSpacing": -0.1
+    },
+    "Texte/body-md": {
+      "description": "Texte courant",
+      "fontFamily": "Inter",
+      "fontWeight": 400,
+      "fontSize": 14,
+      "lineHeight": 22,
+      "letterSpacing": 0
+    },
+    "Texte/body-sm": {
+      "description": "Méta, aide",
+      "fontFamily": "Inter",
+      "fontWeight": 400,
+      "fontSize": 13,
+      "lineHeight": 20,
+      "letterSpacing": 0
+    },
+    "Libellés/label-lg": {
+      "description": "Boutons, nav, onglets",
+      "fontFamily": "Inter",
+      "fontWeight": 500,
+      "fontSize": 14,
+      "lineHeight": 20,
+      "letterSpacing": 0
+    },
+    "Libellés/label-md": {
+      "description": "Libellés de champ, en-têtes de tableau",
+      "fontFamily": "Inter",
+      "fontWeight": 500,
+      "fontSize": 12,
+      "lineHeight": 16,
+      "letterSpacing": 0.1
+    },
+    "Libellés/label-sm": {
+      "description": "Badges, pastilles",
+      "fontFamily": "Inter",
+      "fontWeight": 600,
+      "fontSize": 12,
+      "lineHeight": 16,
+      "letterSpacing": 0.3
+    },
+    "Technique/mono-lg": {
+      "description": "URL de production",
+      "fontFamily": "JetBrains Mono",
+      "fontWeight": 500,
+      "fontSize": 15,
+      "lineHeight": 22,
+      "letterSpacing": -0.2
+    },
+    "Technique/mono-md": {
+      "description": "Versions, branches, digests",
+      "fontFamily": "JetBrains Mono",
+      "fontWeight": 400,
+      "fontSize": 13,
+      "lineHeight": 20,
+      "letterSpacing": 0
+    },
+    "Technique/mono-sm": {
+      "description": "Journaux, diff",
+      "fontFamily": "JetBrains Mono",
+      "fontWeight": 400,
+      "fontSize": 12,
+      "lineHeight": 18,
+      "letterSpacing": 0
+    }
+  },
+  "brandGuidelines": {
+    "source": "Section 'Charte graphique' (node 45:219)",
+    "contrastPairs": [
+      {
+        "fg": "#0B1020",
+        "bg": "#FACC15",
+        "rule": "Sur fond jaune, le texte est toujours marine.",
+        "expect": "pass"
+      },
+      {
+        "fg": "#F1F0F7",
+        "bg": "#0B1020",
+        "rule": "Sur fond marine, le texte est blanc cassé (#F1F0F7).",
+        "expect": "pass"
+      },
+      {
+        "fg": "#FACC15",
+        "bg": "#0B1020",
+        "rule": "Sur fond marine, le jaune sert au mot ou au chiffre mis en valeur.",
+        "expect": "pass"
+      },
+      {
+        "fg": "#FACC15",
+        "bg": "#FFFFFF",
+        "rule": "Jaune : jamais en texte sur fond clair.",
+        "expect": "fail"
+      },
+      {
+        "fg": "#FACC15",
+        "bg": "#F8F9FB",
+        "rule": "Jaune : jamais en texte sur fond clair.",
+        "expect": "fail"
+      }
+    ],
+    "typography": {
+      "brandDisplay": "Inter Extra Bold (800), line-height 105%, slightly tightened tracking: brand titles, covers, key figures.",
+      "body": "Inter Regular and Medium, line-height 150%, max 70 characters per line.",
+      "mono": "JetBrains Mono Regular: code, commands, resource names, URLs, identifiers. Never for headings."
+    },
+    "logo": {
+      "clearSpace": "Half the monogram height on all sides.",
+      "minSize": "Full logo: 120 px wide on screen, 30 mm print. Monogram alone: 16 px (favicon), 6 mm print.",
+      "monogram": "App icon, favicon, social avatar, collapsed sidebar. Always on its rounded yellow square.",
+      "donts": [
+        "Distort",
+        "Change colors (only the four versions)",
+        "Add effects (shadow, gradient, outline)",
+        "Rotate"
+      ]
+    }
+  }
+}
