@@ -29,6 +29,9 @@ const forbidden: [cls: string, rule: string][] = [
   ["shadow-md", "no-unknown-classes"],
   ["dark:bg-surface", "no-restricted-classes"],
   ["!p-lg", "no-restricted-classes"],
+  ["p-(--x)", "no-restricted-classes"],
+  ["hover:dark:bg-surface", "no-restricted-classes"],
+  ["md:!p-lg", "no-restricted-classes"],
   ["bg-sky", "no-unknown-classes"],
 ];
 

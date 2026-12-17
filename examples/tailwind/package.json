@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tailwindcss --cwd src -i input.css -o ../dist/output.css"
+    "build": "tailwindcss --cwd src -i input.css -o ../dist/output.css && tsx scripts/copy-fonts.ts"
   },
   "dependencies": {
     "@domestik-io/assets": "workspace:*",

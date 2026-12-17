@@ -15,6 +15,19 @@ export default {
     "declaration-no-important": true,
     "at-rule-disallowed-list": ["apply", "config"],
     "color-no-hex": true,
+    "color-named": "never",
+    "function-disallowed-list": [
+      "rgb",
+      "rgba",
+      "hsl",
+      "hsla",
+      "hwb",
+      "lab",
+      "lch",
+      "oklab",
+      "oklch",
+      "color",
+    ],
     "at-rule-no-unknown": [true, { ignoreAtRules: tailwindAtRules }],
     "at-rule-no-deprecated": [true, { ignoreAtRules: tailwindAtRules }],
   },
@@ -27,7 +40,11 @@ export default {
     {
       // Token values are the one place hex colors may live.
       files: ["packages/tokens/**/*.css"],
-      rules: { "color-no-hex": null },
+      rules: {
+        "color-no-hex": null,
+        "color-named": null,
+        "function-disallowed-list": null,
+      },
     },
     {
       // Generated output keeps the source hex verbatim (`#ffffff`) and Tailwind's
