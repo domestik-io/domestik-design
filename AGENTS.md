@@ -178,4 +178,4 @@ Keep the rules as they are. Do not turn one off to make a file pass.
 - `packages/assets/dist/` is built (`pnpm build`) and git-ignored. PNG and ICO bytes depend on the libvips build.
 - No hex color outside `packages/tokens` and the raw Figma exports in `packages/assets/src/figma/`.
 - TypeScript is pinned to 6.0.3, because typescript-eslint 8.76.0 accepts `<6.1.0`. Renovate will propose 7 once typescript-eslint supports it.
-- Releases: release-please opens one release PR per package. Title PRs with Conventional Commits. Use `feat:` when the PR contains a feature.
+- Releases: release-please opens a single release PR for both packages, with one tag and one CHANGELOG per package. Title PRs with Conventional Commits. Use `feat:` when the PR contains a feature.
