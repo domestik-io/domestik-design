@@ -1,0 +1,5 @@
+dist
+pnpm-lock.yaml
+CHANGELOG.md
+packages/assets/src/figma/
+examples/tailwind/test/fixtures/

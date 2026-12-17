@@ -1,0 +1,467 @@
+{
+  "color": {
+    "$type": "color",
+    "surface": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9725, 0.9765, 0.9843],
+        "hex": "#f8f9fb"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "Surfaces/surface",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+        }
+      }
+    },
+    "surface-container-low": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "Surfaces/surface-container-low",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+        }
+      }
+    },
+    "surface-container": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9451, 0.9529, 0.9686],
+        "hex": "#f1f3f7"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "Surfaces/surface-container",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+        }
+      }
+    },
+    "surface-container-high": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.898, 0.9098, 0.9373],
+        "hex": "#e5e8ef"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "Surfaces/surface-container-high",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+        }
+      }
+    },
+    "on-surface": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0431, 0.0627, 0.1255],
+        "hex": "#0b1020"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "Texte/on-surface",
+          "scopes": ["SHAPE_FILL", "TEXT_FILL"]
+        }
+      }
+    },
+    "on-surface-variant": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.2745, 0.2745, 0.298],
+        "hex": "#46464c"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "Texte/on-surface-variant",
+          "scopes": ["SHAPE_FILL", "TEXT_FILL"]
+        }
+      }
+    },
+    "outline": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.4471, 0.4471, 0.4745],
+        "hex": "#727279"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "Bordures/outline",
+          "scopes": ["STROKE_COLOR"]
+        }
+      }
+    },
+    "outline-variant": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.8902, 0.8863, 0.9137],
+        "hex": "#e3e2e9"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "Bordures/outline-variant",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+        }
+      }
+    },
+    "primary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0431, 0.0627, 0.1255],
+        "hex": "#0b1020"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "Primaire/primary",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
+        }
+      }
+    },
+    "on-primary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "Primaire/on-primary",
+          "scopes": ["SHAPE_FILL", "TEXT_FILL"]
+        }
+      }
+    },
+    "primary-container": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9373, 0.9412, 1],
+        "hex": "#eff0ff"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "Primaire/primary-container",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+        }
+      }
+    },
+    "on-primary-container": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0431, 0.0627, 0.1255],
+        "hex": "#0b1020"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "Primaire/on-primary-container",
+          "scopes": ["SHAPE_FILL", "TEXT_FILL"]
+        }
+      }
+    },
+    "secondary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.2549, 0.2745, 0.3451],
+        "hex": "#414658"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "Primaire/secondary",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
+        }
+      }
+    },
+    "on-secondary": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "Primaire/on-secondary",
+          "scopes": ["SHAPE_FILL", "TEXT_FILL"]
+        }
+      }
+    },
+    "success": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.4314, 0.1765],
+        "hex": "#006e2d"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "États/success",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
+        }
+      }
+    },
+    "on-success": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "États/on-success",
+          "scopes": ["SHAPE_FILL", "TEXT_FILL"]
+        }
+      }
+    },
+    "success-container": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.902, 0.9647, 0.9255],
+        "hex": "#e6f6ec"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "États/success-container",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+        }
+      }
+    },
+    "on-success-container": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0, 0.2235, 0.0784],
+        "hex": "#003914"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "États/on-success-container",
+          "scopes": ["SHAPE_FILL", "TEXT_FILL"]
+        }
+      }
+    },
+    "warning": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.5647, 0.302, 0],
+        "hex": "#904d00"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "États/warning",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
+        }
+      }
+    },
+    "on-warning": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "États/on-warning",
+          "scopes": ["SHAPE_FILL", "TEXT_FILL"]
+        }
+      }
+    },
+    "warning-container": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 0.9529, 0.8784],
+        "hex": "#fff3e0"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "États/warning-container",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+        }
+      }
+    },
+    "on-warning-container": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.302, 0.149, 0],
+        "hex": "#4d2600"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "États/on-warning-container",
+          "scopes": ["SHAPE_FILL", "TEXT_FILL"]
+        }
+      }
+    },
+    "error": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.7294, 0.102, 0.102],
+        "hex": "#ba1a1a"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "États/error",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
+        }
+      }
+    },
+    "on-error": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 1, 1],
+        "hex": "#ffffff"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "États/on-error",
+          "scopes": ["SHAPE_FILL", "TEXT_FILL"]
+        }
+      }
+    },
+    "error-container": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [1, 0.9294, 0.9176],
+        "hex": "#ffedea"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "États/error-container",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+        }
+      }
+    },
+    "on-error-container": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.4118, 0, 0.0196],
+        "hex": "#690005"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "États/on-error-container",
+          "scopes": ["SHAPE_FILL", "TEXT_FILL"]
+        }
+      }
+    },
+    "brand-navy": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0431, 0.0627, 0.1255],
+        "hex": "#0b1020"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "Marque/brand-navy",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+        }
+      }
+    },
+    "brand-yellow": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9804, 0.8, 0.0824],
+        "hex": "#facc15"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "Marque/brand-yellow",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL", "TEXT_FILL", "STROKE_COLOR"]
+        }
+      }
+    },
+    "on-brand-yellow": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0431, 0.0627, 0.1255],
+        "hex": "#0b1020"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "Marque/on-brand-yellow",
+          "scopes": ["SHAPE_FILL", "TEXT_FILL"]
+        }
+      }
+    },
+    "sidebar-surface": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.0863, 0.1059, 0.1686],
+        "hex": "#161b2b"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "Barre latérale/sidebar-surface",
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+        }
+      }
+    },
+    "sidebar-on-surface": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.9451, 0.9412, 0.9686],
+        "hex": "#f1f0f7"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "Barre latérale/sidebar-on-surface",
+          "scopes": ["SHAPE_FILL", "TEXT_FILL"]
+        }
+      }
+    },
+    "sidebar-muted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.651, 0.6667, 0.7529],
+        "hex": "#a6aac0"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "Barre latérale/sidebar-muted",
+          "scopes": ["SHAPE_FILL", "TEXT_FILL"]
+        }
+      }
+    },
+    "sidebar-border": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [0.1686, 0.1882, 0.2549],
+        "hex": "#2b3041"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Couleurs · Clair",
+          "variable": "Barre latérale/sidebar-border",
+          "scopes": ["STROKE_COLOR"]
+        }
+      }
+    }
+  }
+}

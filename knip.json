@@ -1,0 +1,21 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {},
+    "packages/assets": {
+      "ignoreDependencies": [
+        "@domestik-io/tokens",
+        "@fontsource-variable/inter",
+        "@fontsource-variable/jetbrains-mono"
+      ]
+    },
+    "examples/tailwind": {
+      "ignore": ["src/input.css"],
+      "ignoreDependencies": [
+        "@domestik-io/assets",
+        "@domestik-io/tokens",
+        "tailwindcss"
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "@domestik-io/example-tailwind",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tailwindcss --cwd src -i input.css -o ../dist/output.css && tsx scripts/copy-fonts.ts"
+  },
+  "dependencies": {
+    "@domestik-io/assets": "workspace:*",
+    "@domestik-io/tokens": "workspace:*",
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
+  }
+}

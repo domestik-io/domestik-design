@@ -1,0 +1,219 @@
+{
+  "spacing": {
+    "$type": "dimension",
+    "xs": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Espacement/space-xs",
+          "scopes": ["GAP"]
+        }
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Espacement/space-sm",
+          "scopes": ["GAP"]
+        }
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Espacement/space-md",
+          "scopes": ["GAP"]
+        }
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Espacement/space-lg",
+          "scopes": ["GAP"]
+        }
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Espacement/space-xl",
+          "scopes": ["GAP"]
+        }
+      }
+    },
+    "2xl": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Espacement/space-2xl",
+          "scopes": ["GAP"]
+        }
+      }
+    },
+    "3xl": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Espacement/space-3xl",
+          "scopes": ["GAP"]
+        }
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Rayon/radius-sm",
+          "scopes": ["CORNER_RADIUS"]
+        }
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Rayon/radius-md",
+          "scopes": ["CORNER_RADIUS"]
+        }
+      }
+    },
+    "card": {
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Rayon/radius-card",
+          "scopes": ["CORNER_RADIUS"]
+        }
+      }
+    },
+    "full": {
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Rayon/radius-full",
+          "scopes": ["CORNER_RADIUS"]
+        }
+      }
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "sidebar-width": {
+      "$value": {
+        "value": 256,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Taille/sidebar-width",
+          "scopes": ["WIDTH_HEIGHT"]
+        }
+      }
+    },
+    "content-max": {
+      "$value": {
+        "value": 1184,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Taille/content-max",
+          "scopes": ["WIDTH_HEIGHT"]
+        }
+      }
+    },
+    "target-min": {
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Taille/target-min",
+          "scopes": ["WIDTH_HEIGHT"]
+        }
+      }
+    },
+    "target-compact": {
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Taille/target-compact",
+          "scopes": ["WIDTH_HEIGHT"]
+        }
+      }
+    },
+    "focus-ring": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Taille/focus-ring",
+          "scopes": ["STROKE_FLOAT"]
+        }
+      }
+    }
+  }
+}
