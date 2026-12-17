@@ -6,8 +6,14 @@
         "@commitlint/cli",
         "@tailwindcss/cli",
         "eslint-plugin-better-tailwindcss",
-        "svgo",
         "tailwindcss"
+      ]
+    },
+    "packages/assets": {
+      "ignoreDependencies": [
+        "@domestik-io/tokens",
+        "@fontsource-variable/inter",
+        "@fontsource-variable/jetbrains-mono"
       ]
     }
   }
