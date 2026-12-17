@@ -1,0 +1,18 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    ".": {
+      "ignoreDependencies": [
+        "@commitlint/cli",
+        "@tailwindcss/cli",
+        "eslint-plugin-better-tailwindcss",
+        "svgo",
+        "tailwindcss",
+        "tsx"
+      ]
+    },
+    "packages/*": {
+      "entry": ["scripts/**/*.ts", "test/**/*.ts"]
+    }
+  }
+}

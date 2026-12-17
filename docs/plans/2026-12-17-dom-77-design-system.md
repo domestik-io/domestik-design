@@ -79,6 +79,7 @@ domestik-design/
 **Goal:** an empty but fully wired workspace. `pnpm lint`, `pnpm format:check`, `pnpm stylelint`, `pnpm knip`, `pnpm typecheck` and `pnpm test` all run and pass.
 
 Create:
+
 - `package.json` (root, `"private": true`, `"type": "module"`, `packageManager`, `engines`). Scripts: `lint` (eslint .), `format` / `format:check` (prettier --write / --check .), `stylelint` (stylelint "**/*.css"), `knip`, `typecheck` (tsc -b or tsc --noEmit per project), `test` (vitest run), `build` (pnpm -r --if-present build), `check:generated` (pnpm --filter @domestik-io/tokens check:generated).
 - `pnpm-workspace.yaml` with `packages/*` and `examples/*`. If pnpm 12 asks for it, also set `onlyBuiltDependencies` for `sharp` and `@tailwindcss/oxide`.
 - `.nvmrc`, `.editorconfig` (2 spaces, LF, final newline), add `dist/` handling to `.gitignore` (ignore `packages/assets/dist/` and `examples/*/dist/`, but NOT `packages/tokens/dist/`).
@@ -102,6 +103,7 @@ Verify: `npx -y pnpm@12.29.0 install`, then each script above exits 0 (vitest: s
 Inputs: copy `/private/tmp/claude-501/s/948266547884/scratchpad/figma/figma-export.json` to `packages/tokens/figma/figma-export.json` unchanged except for the `variableScopes` addition below. It is the only source of values.
 
 Create the 4 DTCG files (rulings 3–6):
+
 - `color.light.json` / `color.dark.json`: `{ "color": { "$type": "color", "<name>": { "$value": {colorSpace, components, hex}, "$extensions": { "io.domestik.figma": { "collection", "variable", "scopes" } } }, … } }` for all 33 variables. `<name>` = the part after `/`. Components = channel / 255 rounded to 4 decimals; `hex` lowercase. Scopes, read from Figma in the same session:
   - Surfaces/* : `["FRAME_FILL","SHAPE_FILL"]`; Texte/* : `["SHAPE_FILL","TEXT_FILL"]`; `outline`: `["STROKE_COLOR"]`; `outline-variant`: `["FRAME_FILL","SHAPE_FILL","STROKE_COLOR"]`;
   - `primary`, `secondary`, `success`, `warning`, `error`, `brand-yellow`: `["FRAME_FILL","SHAPE_FILL","TEXT_FILL","STROKE_COLOR"]`; every `on-*`, `sidebar-on-surface`, `sidebar-muted`: `["SHAPE_FILL","TEXT_FILL"]`; every `*-container`, `brand-navy`, `sidebar-surface`: `["FRAME_FILL","SHAPE_FILL"]`; `sidebar-border`: `["STROKE_COLOR"]`.
@@ -110,10 +112,12 @@ Create the 4 DTCG files (rulings 3–6):
 - `typography.json`: `font-family` group (`$type: "fontFamily"`, `sans`, `mono`, ruling 6), and a `text` group (`$type: "typography"`, 13 styles). Each style has `$description` from Figma, `$value` = `{ fontFamily: "{font-family.sans}" | "{font-family.mono}", fontSize: {value, unit:"px"}, fontWeight: number, letterSpacing: {value, unit:"px"}, lineHeight: number }`, and `$extensions["io.domestik.figma"] = { "style": "Titres/display-lg" }`.
 
 Create `packages/tokens/src/`:
+
 - `dtcg.ts`: types for the token shapes, `loadTokenFile(path)`, `flattenTokens(tree)` → list of `{ path: string[], type, value, extensions, description }` with `$type` inherited from groups, alias resolution (`{a.b}`) with cycle and missing-target errors.
 - `validate.ts`: `validateTokenTree(tree)` returns a list of errors. Rules: every token has `$value` and a resolvable `$type` among `color | dimension | fontFamily | fontWeight | number | typography`; names do not start with `$` and contain no `{`, `}`, `.`; color values are srgb objects whose `hex` matches the components; dimension units are `px` or `rem`; typography values have the five properties, with the right sub-types; no unknown `$`-prefixed keys.
 
 Tests (`packages/tokens/test/`, vitest):
+
 - `dtcg-structure.test.ts`: each of the 4 files validates with zero errors. Light and dark have the same token paths. Negative cases on inline fixtures: a missing `$type`, a bad hex/components mismatch, a dangling alias, an alias cycle, a name containing `.`.
 - `figma-conformance.test.ts`: for each Figma collection and variable in the snapshot, the DTCG token with that `$extensions.variable` exists, its value equals the snapshot (hex for colors, px for dimensions) and its scopes equal `variableScopes`. Every text style matches the snapshot on family, size, weight, letter-spacing and line-height (lineHeight × fontSize within 0.01 px of the snapshot). There are no DTCG tokens without a Figma origin, except the two `font-family` tokens.
 
@@ -130,6 +134,7 @@ Commit `feat(tokens): add DTCG token source from Figma with structure and confor
 - Run the generator and commit `dist/`. `dist/theme.css` must pass Stylelint (hex allowed in tokens) and stay out of Prettier (`.prettierignore`).
 
 Tests:
+
 - `theme-css.test.ts`: `expect(renderThemeCss(tokens)).toMatchFileSnapshot("../dist/theme.css")`, plus targeted assertions: `--color-surface: #f8f9fb` is in `@theme` and `#0f1424` is in both dark blocks; `--color-brand-yellow` is present; the dark block holds exactly 33 color declarations; `--spacing-*: initial` and `--color-*: initial` come first; `--text-body-md: 0.875rem` and `--text-body-md--line-height: 1.5714`; `--radius-full: 9999px`; no `--color-` names other than the 33.
 - `types.test.ts`: `colorTokens` has 33 unique names, `textStyleTokens` has 13, and `dist/index.d.ts` equals `renderTypes(...).dts`.
 - `generate-check.test.ts`: `check` mode returns ok against the committed `dist/`, and not ok on a modified temp copy. Use a temp dir and do not touch the real `dist/`.
@@ -170,6 +175,7 @@ Inputs: copy the 5 files from `/private/tmp/claude-501/s/948266547884/scratchpad
 - Short `packages/assets/README.md`: list of files, license split (brand: LICENSE-BRAND; fonts: OFL-1.1, files in `dist/fonts`), usage of `fonts.css` and favicons `<link>` tags.
 
 Tests (`packages/assets/test/`, run the build once in a vitest `globalSetup`):
+
 - logos: each output parses as XML, keeps `viewBox` and width/height of its source (203×44 and 28×28), is smaller than its source, and every `fill`/`stroke` color belongs to `{#facc15, #0b1020, #f1f0f7, #fff, white, none}` (case-insensitive). Each of the 4 variants keeps its Figma color triple (square, D, wordmark).
 - favicons: sharp metadata gives the exact sizes (32, 180, 192, 512). `apple-touch-icon.png` has no alpha in its corners. The ICO header lists 16, 32 and 48.
 - fonts: every `url()` in `fonts.css` points to an existing file. The families are exactly `Inter` and `JetBrains Mono`. Both OFL files exist and contain "SIL Open Font License".

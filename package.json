@@ -1,0 +1,39 @@
+{
+  "name": "domestik-design",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=26.15.1 <27"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "stylelint": "stylelint \"**/*.css\" --allow-empty-input",
+    "knip": "knip",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "pnpm -r --if-present build",
+    "check:generated": "pnpm --filter @domestik-io/tokens --if-present run check:generated"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@tailwindcss/cli": "4.3.5",
+    "@types/node": "^26.0.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-better-tailwindcss": "4.12.0",
+    "knip": "6.56.2",
+    "prettier": "3.10.3",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "stylelint": "18.2.0",
+    "stylelint-config-standard": "41.1.0",
+    "svgo": "4.1.0",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  }
+}
