@@ -30,10 +30,10 @@ const tailwindRules = {
     "error",
     {
       restrict: [
-        { pattern: "\\[", message: "No arbitrary value: use a token." },
-        { pattern: "^!|!$", message: "No important modifier." },
+        { pattern: "\\[|\\(", message: "No arbitrary value: use a token." },
+        { pattern: "(^|:)!|!$", message: "No important modifier." },
         {
-          pattern: "^dark:",
+          pattern: "(^|:)dark:",
           message: "No dark: variant: the tokens switch with the theme.",
         },
       ],

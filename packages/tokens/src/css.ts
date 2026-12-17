@@ -115,12 +115,14 @@ export function renderThemeCss(tokens: ThemeTokens): string {
     "",
     "@layer base {",
     ...block(":root", ["color-scheme: light;"], 1),
+    "}",
     "",
-    ...block('[data-theme="dark"]', dark, 1),
+    // Unlayered on purpose: unlayered rules beat every layer, so the dark values win whatever
+    // layer order the consumer declares (for example `@layer base, theme, utilities`).
+    ...block('[data-theme="dark"]', dark, 0),
     "",
-    "  @media (prefers-color-scheme: dark) {",
-    ...block(':root:not([data-theme="light"])', dark, 2),
-    "  }",
+    "@media (prefers-color-scheme: dark) {",
+    ...block(':root:not([data-theme="light"])', dark, 1),
     "}",
   ];
   return `${lines.join("\n")}\n`;

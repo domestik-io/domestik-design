@@ -123,8 +123,48 @@
   :root {
     color-scheme: light;
   }
+}
 
-  [data-theme="dark"] {
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-surface: #0f1424;
+  --color-surface-container-low: #161b2b;
+  --color-surface-container: #1e2436;
+  --color-surface-container-high: #2b3041;
+  --color-on-surface: #f1f0f7;
+  --color-on-surface-variant: #a6aac0;
+  --color-outline: #8b90a5;
+  --color-outline-variant: #2b3041;
+  --color-primary: #facc15;
+  --color-on-primary: #0b1020;
+  --color-primary-container: #3c2f00;
+  --color-on-primary-container: #ffe083;
+  --color-secondary: #c1c5dc;
+  --color-on-secondary: #161b2b;
+  --color-success: #43c265;
+  --color-on-success: #002109;
+  --color-success-container: #003914;
+  --color-on-success-container: #c5ffc8;
+  --color-warning: #fa9129;
+  --color-on-warning: #2f1500;
+  --color-warning-container: #4d2600;
+  --color-on-warning-container: #ffdcc3;
+  --color-error: #ff897d;
+  --color-on-error: #410002;
+  --color-error-container: #690005;
+  --color-on-error-container: #ffdad6;
+  --color-brand-navy: #0b1020;
+  --color-brand-yellow: #facc15;
+  --color-on-brand-yellow: #0b1020;
+  --color-sidebar-surface: #161b2b;
+  --color-sidebar-on-surface: #f1f0f7;
+  --color-sidebar-muted: #a6aac0;
+  --color-sidebar-border: #2b3041;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
     color-scheme: dark;
 
     --color-surface: #0f1424;
@@ -160,45 +200,5 @@
     --color-sidebar-on-surface: #f1f0f7;
     --color-sidebar-muted: #a6aac0;
     --color-sidebar-border: #2b3041;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      color-scheme: dark;
-
-      --color-surface: #0f1424;
-      --color-surface-container-low: #161b2b;
-      --color-surface-container: #1e2436;
-      --color-surface-container-high: #2b3041;
-      --color-on-surface: #f1f0f7;
-      --color-on-surface-variant: #a6aac0;
-      --color-outline: #8b90a5;
-      --color-outline-variant: #2b3041;
-      --color-primary: #facc15;
-      --color-on-primary: #0b1020;
-      --color-primary-container: #3c2f00;
-      --color-on-primary-container: #ffe083;
-      --color-secondary: #c1c5dc;
-      --color-on-secondary: #161b2b;
-      --color-success: #43c265;
-      --color-on-success: #002109;
-      --color-success-container: #003914;
-      --color-on-success-container: #c5ffc8;
-      --color-warning: #fa9129;
-      --color-on-warning: #2f1500;
-      --color-warning-container: #4d2600;
-      --color-on-warning-container: #ffdcc3;
-      --color-error: #ff897d;
-      --color-on-error: #410002;
-      --color-error-container: #690005;
-      --color-on-error-container: #ffdad6;
-      --color-brand-navy: #0b1020;
-      --color-brand-yellow: #facc15;
-      --color-on-brand-yellow: #0b1020;
-      --color-sidebar-surface: #161b2b;
-      --color-sidebar-on-surface: #f1f0f7;
-      --color-sidebar-muted: #a6aac0;
-      --color-sidebar-border: #2b3041;
-    }
   }
 }

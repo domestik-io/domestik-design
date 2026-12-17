@@ -32,16 +32,28 @@ export interface NamedTokens {
 
 const CONTAINERS = new Set(["sidebar-width", "content-max"]);
 
+const isTarget = (name: string): boolean => name.startsWith("target-");
+
 export function nameTokens(tokens: ThemeTokens): NamedTokens {
   const sizes = named(tokens.dimension, "dimension", "size");
   const focusRing = sizes.find((entry) => entry.name === "focus-ring");
   if (!focusRing) throw new Error("missing token size.focus-ring");
+  // A size token outside these groups would silently vanish from theme.css.
+  const unclassified = sizes.filter(
+    ({ name }) =>
+      !CONTAINERS.has(name) && !isTarget(name) && name !== "focus-ring",
+  );
+  if (unclassified.length > 0) {
+    throw new Error(
+      `unclassified size token(s): ${unclassified.map(({ name }) => `size.${name}`).join(", ")}`,
+    );
+  }
   return {
     colors: named(tokens.colorLight, "color", "color"),
     spacing: named(tokens.dimension, "dimension", "spacing"),
     radius: named(tokens.dimension, "dimension", "radius"),
     containers: sizes.filter((entry) => CONTAINERS.has(entry.name)),
-    targets: sizes.filter((entry) => entry.name.startsWith("target-")),
+    targets: sizes.filter((entry) => isTarget(entry.name)),
     focusRing: focusRing.token,
     fonts: named(tokens.typography, "fontFamily", "font-family"),
     textStyles: named(tokens.typography, "typography", "text"),

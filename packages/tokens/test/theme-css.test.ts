@@ -7,8 +7,9 @@ const css = renderThemeCss(await loadValidatedTokens());
 function block(opening: string): string {
   const start = css.indexOf(opening);
   expect(start, `${opening} not found`).toBeGreaterThanOrEqual(0);
-  // Blocks contain no nested braces except the media query, handled by the callers.
-  return css.slice(start, css.indexOf("\n  }", start));
+  // Ends at the first closing brace on its own line, indented by at most one level.
+  const end = css.slice(start).search(/\n {0,2}}/);
+  return css.slice(start, start + end);
 }
 
 describe("theme.css", () => {
@@ -49,13 +50,25 @@ describe("theme.css", () => {
     expect(theme).toContain("--color-surface: #f8f9fb;");
     expect(theme).toContain("--color-brand-yellow:");
     expect(theme).not.toContain("#0f1424");
-    const base = css.slice(css.indexOf("@layer base"));
-    expect(base.match(/--color-surface: #0f1424;/g)).toHaveLength(2);
+    const dark = css.slice(css.indexOf('[data-theme="dark"]'));
+    expect(dark.match(/--color-surface: #0f1424;/g)).toHaveLength(2);
+  });
+
+  it("keeps the dark overrides outside any @layer so they win over every layer order", () => {
+    const base = css.slice(
+      css.indexOf("@layer base"),
+      css.indexOf('[data-theme="dark"]'),
+    );
+    expect(base).not.toContain("--color-");
+    expect(base.trimEnd().endsWith("}")).toBe(true);
+    expect(css.slice(css.indexOf('[data-theme="dark"]'))).not.toContain(
+      "@layer",
+    );
   });
 
   it("emits exactly 33 color declarations in each dark block", () => {
-    const attribute = block('  [data-theme="dark"] {');
-    const media = block('    :root:not([data-theme="light"]) {');
+    const attribute = block('\n[data-theme="dark"] {');
+    const media = block('  :root:not([data-theme="light"]) {');
     for (const text of [attribute, media]) {
       expect(text.match(/--color-[a-z-]+: #[0-9a-f]{6};/g)).toHaveLength(33);
     }
