@@ -91,7 +91,7 @@ CI runs the same commands, and checks the PR title as a Conventional Commit.
 
 TypeScript is pinned to 6.0.3, because typescript-eslint 8.76.0 accepts `<6.1.0`. Renovate will propose 7 once it is supported.
 
-Releases use release-please: one release PR per package, then publish to npm from CI.
+Releases use release-please: one release PR for both packages (one tag and changelog each), then publish to npm from CI.
 
 ## Licenses
 
