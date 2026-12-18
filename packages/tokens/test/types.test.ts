@@ -11,14 +11,14 @@ async function dist(name: string): Promise<string> {
 }
 
 describe("token-name types", () => {
-  it("lists 33 unique colors and 15 text styles", async () => {
+  it("lists 33 unique colors and 17 text styles", async () => {
     const module = (await import("../dist/index.js")) as {
       colorTokens: readonly string[];
       textStyleTokens: readonly string[];
       fontFamilyTokens: readonly string[];
     };
     expect(new Set(module.colorTokens).size).toBe(33);
-    expect(module.textStyleTokens).toHaveLength(15);
+    expect(module.textStyleTokens).toHaveLength(17);
     expect(module.fontFamilyTokens).toEqual(["sans", "mono"]);
   });
 

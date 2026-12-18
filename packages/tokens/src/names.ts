@@ -21,7 +21,8 @@ export interface NamedTokens {
   colors: ReturnType<typeof named<"color">>;
   spacing: ReturnType<typeof named<"dimension">>;
   radius: ReturnType<typeof named<"dimension">>;
-  /** `size.sidebar-width` and `size.content-max`, which become container sizes. */
+  /** `size.sidebar-width`, `size.content-max` and `size.search-width`, which become
+   *  container sizes. */
   containers: ReturnType<typeof named<"dimension">>;
   /** `size.target-*`, which join the spacing scale. */
   targets: ReturnType<typeof named<"dimension">>;
@@ -34,7 +35,7 @@ export interface NamedTokens {
   textStyles: ReturnType<typeof named<"typography">>;
 }
 
-const CONTAINERS = new Set(["sidebar-width", "content-max"]);
+const CONTAINERS = new Set(["sidebar-width", "content-max", "search-width"]);
 
 const isTarget = (name: string): boolean => name.startsWith("target-");
 

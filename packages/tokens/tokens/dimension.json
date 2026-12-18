@@ -1,6 +1,19 @@
 {
   "spacing": {
     "$type": "dimension",
+    "2xs": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Espacement/space-2xs",
+          "scopes": ["GAP"]
+        }
+      }
+    },
     "xs": {
       "$value": {
         "value": 4,
@@ -91,10 +104,62 @@
           "scopes": ["GAP"]
         }
       }
+    },
+    "4xl": {
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Espacement/space-4xl",
+          "scopes": ["GAP"]
+        }
+      }
+    },
+    "prose-gap": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Espacement/space-prose-gap",
+          "scopes": ["GAP"]
+        }
+      }
+    },
+    "page-top": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Espacement/space-page-top",
+          "scopes": ["GAP"]
+        }
+      }
     }
   },
   "radius": {
     "$type": "dimension",
+    "xs": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Rayon/radius-xs",
+          "scopes": ["CORNER_RADIUS"]
+        }
+      }
+    },
     "sm": {
       "$value": {
         "value": 8,
@@ -176,6 +241,19 @@
         }
       }
     },
+    "search-width": {
+      "$value": {
+        "value": 280,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Taille/search-width",
+          "scopes": ["WIDTH_HEIGHT"]
+        }
+      }
+    },
     "target-min": {
       "$value": {
         "value": 44,
@@ -237,6 +315,19 @@
         "io.domestik.figma": {
           "collection": "Dimensions",
           "variable": "Taille/icon-md",
+          "scopes": ["WIDTH_HEIGHT"]
+        }
+      }
+    },
+    "icon-lg": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      },
+      "$extensions": {
+        "io.domestik.figma": {
+          "collection": "Dimensions",
+          "variable": "Taille/icon-lg",
           "scopes": ["WIDTH_HEIGHT"]
         }
       }

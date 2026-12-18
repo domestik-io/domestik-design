@@ -1,7 +1,7 @@
 {
-  "$comment": "Raw snapshot of Figma file 1LD0yIIDsxvJyGgaIKRkrI, page 'Design system', read with the Figma MCP (use_figma, Plugin API: getLocalVariableCollectionsAsync / getLocalTextStylesAsync) on 2026-12-17. Do not edit by hand: re-export from Figma.",
+  "$comment": "Raw snapshot of Figma file 1LD0yIIDsxvJyGgaIKRkrI, page 'Design system', read with the Figma MCP (use_figma, Plugin API: getLocalVariableCollectionsAsync / getLocalTextStylesAsync) on 2026-12-18. Do not edit by hand: re-export from Figma.",
   "fileKey": "1LD0yIIDsxvJyGgaIKRkrI",
-  "exportedAt": "2026-12-17",
+  "exportedAt": "2026-12-18",
   "collections": [
     {
       "name": "Couleurs · Clair",
@@ -102,7 +102,14 @@
         "Taille/target-compact": 36,
         "Taille/focus-ring": 2,
         "Taille/icon-sm": 20,
-        "Taille/icon-md": 24
+        "Taille/icon-md": 24,
+        "Espacement/space-2xs": 2,
+        "Espacement/space-4xl": 64,
+        "Espacement/space-prose-gap": 20,
+        "Espacement/space-page-top": 40,
+        "Rayon/radius-xs": 6,
+        "Taille/search-width": 280,
+        "Taille/icon-lg": 28
       }
     }
   ],
@@ -172,7 +179,14 @@
     "Taille/target-compact": ["WIDTH_HEIGHT"],
     "Taille/focus-ring": ["STROKE_FLOAT"],
     "Taille/icon-sm": ["WIDTH_HEIGHT"],
-    "Taille/icon-md": ["WIDTH_HEIGHT"]
+    "Taille/icon-md": ["WIDTH_HEIGHT"],
+    "Espacement/space-2xs": ["GAP"],
+    "Espacement/space-4xl": ["GAP"],
+    "Espacement/space-prose-gap": ["GAP"],
+    "Espacement/space-page-top": ["GAP"],
+    "Rayon/radius-xs": ["CORNER_RADIUS"],
+    "Taille/search-width": ["WIDTH_HEIGHT"],
+    "Taille/icon-lg": ["WIDTH_HEIGHT"]
   },
   "textStyles": {
     "Titres/display-lg": {
@@ -294,6 +308,22 @@
       "fontSize": 36,
       "lineHeight": 38,
       "letterSpacing": -0.75
+    },
+    "Texte/body-lg": {
+      "description": "Texte d'article (documentation)",
+      "fontFamily": "Inter",
+      "fontWeight": 400,
+      "fontSize": 15,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "Technique/mono-display": {
+      "description": "Nom technique en tête de page composant (documentation)",
+      "fontFamily": "JetBrains Mono",
+      "fontWeight": 500,
+      "fontSize": 36,
+      "lineHeight": 44,
+      "letterSpacing": -0.2
     }
   },
   "brandGuidelines": {

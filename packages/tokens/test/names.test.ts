@@ -16,7 +16,11 @@ describe("nameTokens", () => {
   it("classifies size.icon-* as icon sizes", async () => {
     const tokens = await loadValidatedTokens();
     const named = nameTokens(tokens);
-    expect(named.icons.map(({ name }) => name)).toEqual(["icon-sm", "icon-md"]);
+    expect(named.icons.map(({ name }) => name)).toEqual([
+      "icon-sm",
+      "icon-md",
+      "icon-lg",
+    ]);
     expect(named.targets.map(({ name }) => name)).not.toContain("icon-sm");
     expect(named.spacingScale.map(({ name }) => name)).toContain("icon-md");
   });
