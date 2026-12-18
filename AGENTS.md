@@ -63,8 +63,8 @@ The default Tailwind scales are reset. Only the tokens make utilities. `p-4`, `t
 ### Naming and usage
 
 - Colors: `--color-<name>` gives `bg-<name>`, `text-<name>`, `border-<name>`, `ring-<name>` and the other color utilities. Each role has an `on-` partner for the content on it. Pair them: `bg-primary text-on-primary`.
-- Spacing tokens work with `p-`, `m-`, `gap-`, `size-`, `w-`, `h-`, `min-h-` and the other spacing utilities. The `target-*` spacing tokens are minimum sizes of touch targets: use `min-h-target-min` on buttons and inputs. The `icon-*` spacing tokens are icon sizes: use `size-icon-sm` or `size-icon-md`.
-- Container tokens give `w-sidebar-width` and `max-w-content-max`.
+- Spacing tokens work with `p-`, `m-`, `gap-`, `size-`, `w-`, `h-`, `min-h-` and the other spacing utilities. The `target-*` spacing tokens are minimum sizes of touch targets: use `min-h-target-min` on buttons and inputs. The `icon-*` spacing tokens are icon sizes: use `size-icon-sm`, `size-icon-md` or `size-icon-lg` (the 28 px logo mark in the docs header).
+- Container tokens give `w-sidebar-width`, `max-w-content-max` and `w-search-width`.
 - Radius tokens give `rounded-<name>`.
 - The focus ring: use `focus-visible:ring` on every interactive element, and pick the color with `ring-<color>`.
 - Text styles give `text-<style>`. Each one sets size, line height, letter spacing and weight together. Do not add `leading-*`, `tracking-*` or another size next to it.
